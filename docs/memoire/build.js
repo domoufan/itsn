@@ -209,34 +209,43 @@ const pageBreak = () => new D.Paragraph({ children: [new D.PageBreak()] });
 
 // ------------------------------------------------------------------ pages spéciales
 function coverPage() {
-  const c = (text, opts = {}, spacing = {}) => new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { after: 120, ...spacing }, children: [new D.TextRun({ text, font: FONT, ...opts })] });
+  const c = (text, opts = {}, spacing = {}) => new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { after: 80, line: 260, lineRule: D.LineRuleType.AUTO, ...spacing }, children: [new D.TextRun({ text, font: FONT, ...opts })] });
+  const img = (file, w, h, spacing = {}) => new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { before: 80, after: 80, line: 240, lineRule: D.LineRuleType.AUTO, ...spacing },
+    children: [new D.ImageRun({ type: 'png', data: fs.readFileSync(path.resolve(__dirname, file)), transformation: { width: w, height: h } })] });
   const children = [
-    c(META.universite, { bold: true, size: 28 }, { before: 200 }),
-    c(META.ecole, { size: 26 }),
-    c(META.departement || '', { size: 22 }),
+    c(META.pays, { bold: true, size: 26 }, { before: 0 }),
+    img(META.drapeau, 110, 73, { before: 120, after: 120 }),
+    c(META.devise, { size: 22, italics: true }),
+    c(META.ministere, { bold: true, size: 22 }, { before: 160 }),
+    c(META.direction, { bold: true, size: 22 }),
+    c(META.ecole, { size: 22 }, { before: 160 }),
+    img(META.logo, 130, 130, { before: 120, after: 120 }),
+    c(META.typeMemoire, { bold: true, size: 26 }, { before: 320, after: 280 }),
   ];
-  if (META.logo && fs.existsSync(path.resolve(__dirname, META.logo))) {
-    children.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { before: 200, after: 200 },
-      children: [new D.ImageRun({ type: 'png', data: fs.readFileSync(path.resolve(__dirname, META.logo)), transformation: { width: 140, height: 140 } })], spacing: { line: 240, lineRule: D.LineRuleType.AUTO } }));
-  } else {
-    children.push(c('[LOGO DE L\'ÉTABLISSEMENT]', { color: '9CA3AF', size: 20 }, { before: 300, after: 300 }));
-  }
-  children.push(
-    new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { before: 200, after: 100, line: 240, lineRule: D.LineRuleType.AUTO },
-      children: [new D.ImageRun({ type: 'png', data: fs.readFileSync(path.resolve(__dirname, 'itsn-wordmark.png')), transformation: { width: 360, height: 70 } })] }),
-    c('Mémoire de fin de formation', { size: 24 }, { before: 200 }),
-    c(`Licence professionnelle — ${META.parcours}`, { size: 24 }),
-    c(`Code ${META.code}`, { size: 22 }, { after: 600 }),
-    new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { before: 200, after: 200, line: 300, lineRule: D.LineRuleType.AUTO },
-      border: { top: { style: D.BorderStyle.SINGLE, size: 12, color: '032D42' }, bottom: { style: D.BorderStyle.SINGLE, size: 12, color: '1F9D5A' } },
-      children: [new D.TextRun({ text: META.titre, bold: true, size: 40, font: FONT, color: '032D42' })] }),
-    c(META.sousTitre, { italics: true, size: 26, color: '1F9D5A' }, { after: 800 }),
-    c('Présenté par', { size: 22 }, { before: 400 }),
-    ...META.etudiants.map((e) => c(e, { bold: true, size: 26 })),
-    c('Sous la direction de', { size: 22 }, { before: 300 }),
-    c(META.encadreur, { bold: true, size: 26 }),
-    c(`Année académique ${META.annee}`, { size: 24 }, { before: 600 }),
-  );
+  // Encadré « Thème » (équivalent du parchemin de la page de garde type)
+  const box = new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, alignment: D.AlignmentType.CENTER,
+    borders: { top: { style: D.BorderStyle.SINGLE, size: 18, color: '032D42' }, bottom: { style: D.BorderStyle.SINGLE, size: 18, color: '032D42' },
+      left: { style: D.BorderStyle.SINGLE, size: 18, color: '032D42' }, right: { style: D.BorderStyle.SINGLE, size: 18, color: '032D42' },
+      insideHorizontal: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, insideVertical: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' } },
+    rows: [new D.TableRow({ children: [new D.TableCell({ borders: { top: { style: D.BorderStyle.SINGLE, size: 18, color: '032D42' }, bottom: { style: D.BorderStyle.SINGLE, size: 18, color: '032D42' }, left: { style: D.BorderStyle.SINGLE, size: 18, color: '032D42' }, right: { style: D.BorderStyle.SINGLE, size: 18, color: '032D42' } }, shading: { type: D.ShadingType.CLEAR, fill: 'F3FAF6' }, margins: { top: 200, bottom: 200, left: 300, right: 300 },
+      children: [
+        c('Thème :', { bold: true, size: 24 }, { before: 0, after: 120 }),
+        new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { after: 120, line: 300, lineRule: D.LineRuleType.AUTO }, children: [new D.TextRun({ text: META.titre, bold: true, size: 34, font: FONT, color: '032D42' })] }),
+        c(META.sousTitre, { italics: true, size: 22, color: '1F9D5A' }, { after: 120 }),
+        img('itsn-wordmark.png', 260, 51, { before: 40, after: 0 }),
+      ] })] })] });
+  children.push(box);
+  const who = new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, borders: { top: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, bottom: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, left: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, right: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, insideHorizontal: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, insideVertical: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' } },
+    rows: [new D.TableRow({ children: [
+      new D.TableCell({ width: { size: 50, type: D.WidthType.PERCENTAGE }, children: [
+        new D.Paragraph({ spacing: { before: 600, after: 80 }, children: [new D.TextRun({ text: 'Présenté et soutenu par :', bold: true, underline: {}, size: 24, font: FONT })] }),
+        ...META.etudiants.map((e) => new D.Paragraph({ children: [new D.TextRun({ text: e, bold: true, size: 26, font: FONT })] })) ] }),
+      new D.TableCell({ width: { size: 50, type: D.WidthType.PERCENTAGE }, children: [
+        new D.Paragraph({ alignment: D.AlignmentType.RIGHT, spacing: { before: 600, after: 80 }, children: [new D.TextRun({ text: 'Sous la direction de :', bold: true, underline: {}, size: 24, font: FONT })] }),
+        new D.Paragraph({ alignment: D.AlignmentType.RIGHT, children: [new D.TextRun({ text: META.encadreur, bold: true, size: 26, font: FONT })] }) ] }),
+    ] })] });
+  children.push(who);
+  children.push(c(`Année académique ${META.annee}`, { bold: true, size: 26 }, { before: 1600 }));
   return children;
 }
 
@@ -323,7 +332,7 @@ async function main() {
       ],
     },
     sections: [
-      { properties: { page: pageProps, titlePage: true }, children: coverPage() },
+      { properties: { page: { ...pageProps, borders: { pageBorderTop: { style: D.BorderStyle.DOUBLE, size: 8, color: '032D42', space: 24 }, pageBorderBottom: { style: D.BorderStyle.DOUBLE, size: 8, color: '032D42', space: 24 }, pageBorderLeft: { style: D.BorderStyle.DOUBLE, size: 8, color: '032D42', space: 24 }, pageBorderRight: { style: D.BorderStyle.DOUBLE, size: 8, color: '032D42', space: 24 } } }, titlePage: true }, children: coverPage() },
       { properties: { page: { ...pageProps, pageNumbers: { start: 1, formatType: D.NumberFormat.LOWER_ROMAN } } }, headers: { default: header }, footers: { default: footer() }, children: front },
       { properties: { page: { ...pageProps, pageNumbers: { start: 1, formatType: D.NumberFormat.DECIMAL } } }, headers: { default: header }, footers: { default: footer() }, children: body },
     ],

@@ -1,6 +1,6 @@
 {
   "universite": "École 221",
-  "ecole": "École 221 — Dakar",
+  "ecole": "École Supérieure 221",
   "departement": "Licence professionnelle — Génie logiciel",
   "logo": "logo.png",
   "parcours": "Génie logiciel",
@@ -8,7 +8,15 @@
   "titre": "Plateforme de gestion des interventions techniques (ITSM)",
   "sousTitre": "Conception, réalisation et déploiement d'ITSN, avec un agent d'intelligence artificielle de triage sous validation humaine — étude de cas SénéTech Services",
   "titreCourt": "Mémoire ITSN",
-  "etudiants": ["Mouhamed DIOP"],
-  "encadreur": "M. WANE",
-  "annee": "2025-2026"
+  "etudiants": [
+    "Mouhamed DIOP"
+  ],
+  "encadreur": "M. Birane Baila WANE",
+  "annee": "2025-2026",
+  "pays": "RÉPUBLIQUE DU SÉNÉGAL",
+  "devise": "Un Peuple – Un But – Une Foi",
+  "ministere": "Ministère de l’Enseignement Supérieur, de la Recherche et de l’Innovation",
+  "direction": "Direction Générale de l’Enseignement Supérieur",
+  "drapeau": "drapeau.png",
+  "typeMemoire": "Mémoire de fin de cycle pour l’obtention de la Licence professionnelle"
 }
