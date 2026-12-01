@@ -31,7 +31,7 @@ Tableau : Rôles dans le projet
 |---|---|---|
 | Propriétaire du produit (Product Owner) | Mouhamed Diop, avec validation de l'encadreur | Priorisation du backlog, arbitrage du périmètre, acceptation des incréments |
 | Équipe de réalisation | Mouhamed Diop | Conception, développement, tests, intégration, documentation |
-| Encadreur | M. Wane | Validation du cadrage, des choix techniques et des livrables ; relecture |
+| Encadreur | M. Birane Baila Wane | Validation du cadrage, des choix techniques et des livrables ; relecture |
 | Assistant IA (Claude, Anthropic) | Outil | Exploration de pistes, génération de code et de tests soumis à relecture, amélioration de la langue ; usages consignés en annexe |
 
 
