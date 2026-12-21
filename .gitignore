@@ -29,3 +29,4 @@ docs/memoire/*.tmp
 
 # Mémoire : aperçus générés
 docs/memoire/preview/
+__pycache__/

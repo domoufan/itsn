@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AuthService } from '../../core/auth.service';
 import { NotifyService } from '../../core/notify.service';
+import { environment } from '../../../environments/environment';
 import { LogoComponent } from '../../shared/ui';
 
 @Component({
@@ -45,12 +46,14 @@ import { LogoComponent } from '../../shared/ui';
           </mat-form-field>
           <button mat-flat-button color="primary" class="full big" type="submit" [disabled]="form.invalid || loading()">Se connecter <mat-icon>arrow_forward</mat-icon></button>
         </form>
-        <div class="demo">
-          <div class="small muted">Comptes de démonstration · mot de passe <span class="mono">Demo&#64;2026!</span></div>
-          <div class="demo-chips">
-            @for (d of demos; track d.email) { <button type="button" class="chip" (click)="fill(d.email)">{{ d.label }}</button> }
+        @if (demoAccounts) {
+          <div class="demo">
+            <div class="small muted">Comptes de démonstration (développement local) · mot de passe <span class="mono">{{ demoPassword }}</span></div>
+            <div class="demo-chips">
+              @for (d of demos; track d.email) { <button type="button" class="chip" (click)="fill(d.email)">{{ d.label }}</button> }
+            </div>
           </div>
-        </div>
+        }
       </section>
     </div>
   `,
@@ -94,7 +97,9 @@ export class LoginComponent {
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8)]],
   });
-  fill(email: string) { this.form.patchValue({ email, password: 'Demo@2026!' }); }
+  readonly demoAccounts = environment.demoAccounts;
+  readonly demoPassword = environment.demoPassword;
+  fill(email: string) { this.form.patchValue({ email, password: this.demoPassword }); }
   submit() {
     if (this.form.invalid) return;
     this.loading.set(true);

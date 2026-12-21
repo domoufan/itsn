@@ -88,6 +88,10 @@ public abstract class ApiTestSupport {
             .method("PATCH", HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))), token);
     }
 
+    protected HttpResponse<String> delete(String path, String token) {
+        return send(HttpRequest.newBuilder(URI.create(baseUrl() + path)).DELETE(), token);
+    }
+
     private HttpResponse<String> send(HttpRequest.Builder b, String token) {
         if (token != null) b.header("Authorization", "Bearer " + token);
         try {

@@ -13,6 +13,10 @@ on:
         description: "Répétitions par cas"
         default: "3"
         required: true
+      dataset:
+        description: "Jeu de cas (chemin dans le dépôt)"
+        default: "tools/eval/dataset_triage.json"
+        required: true
       fallback:
         description: "Forcer le repli heuristique (sans IA)"
         type: boolean
@@ -37,8 +41,11 @@ jobs:
       - name: Version déployée
         run: curl -fsS "${{ inputs.base_url }}/actuator/info" | tee info.json; echo
       - name: État de l'agent IA côté serveur
+        env:
+          EVAL_PASSWORD: ${{ secrets.EVAL_PASSWORD }}
         run: |
-          TOKEN=$(curl -fsS -H 'Content-Type: application/json' -d '{"email":"manager@senetech.example","password":"Demo@2026!"}' \
+          BODY=$(python3 -c 'import json,os;print(json.dumps({"email":"manager@senetech.example","password":os.environ["EVAL_PASSWORD"]}))')
+          TOKEN=$(curl -fsS -H 'Content-Type: application/json' -d "$BODY" \
             "${{ inputs.base_url }}/api/auth/login" | python3 -c 'import sys,json;print(json.load(sys.stdin)["accessToken"])')
           curl -fsS -H "Authorization: Bearer $TOKEN" "${{ inputs.base_url }}/api/ai/status" | tee ai-status.json; echo
           if [ "${{ inputs.fallback }}" != "true" ] && ! grep -q '"enabled":true' ai-status.json; then
@@ -46,11 +53,13 @@ jobs:
             exit 1
           fi
       - name: Évaluation
+        env:
+          EVAL_PASSWORD: ${{ secrets.EVAL_PASSWORD }}
         run: |
           python3 tools/eval/evaluate_triage.py \
             --base "${{ inputs.base_url }}" \
-            --email manager@senetech.example --password 'Demo@2026!' \
-            --repeat "${{ inputs.repeat }}" $([ "${{ inputs.fallback }}" = "true" ] && echo --fallback) \
+            --email manager@senetech.example --password "$EVAL_PASSWORD" \
+            --dataset "${{ inputs.dataset }}" --repeat "${{ inputs.repeat }}" $([ "${{ inputs.fallback }}" = "true" ] && echo --fallback) \
             --out eval-results
       - name: Résumé
         run: cat eval-results/*.md >> "$GITHUB_STEP_SUMMARY" || true

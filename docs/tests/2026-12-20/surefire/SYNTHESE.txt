@@ -1,0 +1,40 @@
+Synthèse Surefire — mvn verify — 20/12/2026 23:52 UTC — commit de base 70c2f6c + tests R05
+
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.839 s | sn.senetech.itsn.ai.HeuristicTriageAgentTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.384 s | sn.senetech.itsn.ai.TriageOutputParsingTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.938 s | sn.senetech.itsn.it.AiPipelineIT
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.06 s | sn.senetech.itsn.it.ComplementsIT
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.497 s | sn.senetech.itsn.it.TicketFlowIT
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s | sn.senetech.itsn.ticket.PriorityMatrixTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 s | sn.senetech.itsn.ticket.SlaServiceTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s | sn.senetech.itsn.ticket.TicketStatusTest
+
+Total : 46 tests, 0 échec, 0 erreur
+
+Couverture JaCoCo (jacoco.csv) : instructions 44,9 % ; lignes 56,8 % ; branches 36,2 %
+
+Noms des tests d'intégration exécutés :
+- TI-20 Statut du pipeline : IA désactivée en test => repli actif
+- TI-21 Le triage produit une proposition PENDING, jamais appliquée automatiquement
+- TI-22 Une seule proposition en attente par ticket (409)
+- TI-23 Un technicien ne peut pas valider une proposition (403)
+- TI-24 Validation partielle par le responsable : seuls les champs choisis sont appliqués
+- TI-14 Un compte désactivé par l'administrateur ne peut plus se connecter (401), l'historique est conservé
+- TI-15 Vingt créations simultanées produisent vingt références distinctes et consécutives
+- TI-16 La tâche périodique marque le dépassement SLA et notifie le technicien affecté, une seule fois
+- TI-17 Budget IA journalier atteint : l'agent distant n'est pas appelé, le repli heuristique répond
+- TI-18 Le journal d'audit trace l'affectation et la décision humaine sur une proposition de l'IA
+- TI-01 Connexion : identifiants valides acceptés, invalides refusés (401)
+- TI-10 Accès sans jeton refusé (401)
+- TI-09 Création avec données invalides rejetée (400) avec détail des champs
+- TI-02 Un demandeur crée un ticket : référence, priorité P3 (impact 2 / urgence 2) et échéances SLA calculées
+- TI-08 Un autre demandeur ne peut pas consulter ce ticket (403)
+- TI-03 Un demandeur ne peut pas affecter un ticket (403)
+- TI-04 Le responsable affecte le ticket à un technicien : état ASSIGNED, historique tracé
+- TI-05 Le technicien affecté prend en charge : IN_PROGRESS et date de première réponse
+- TI-06 Transition interdite et résolution sans résumé rejetées (409)
+- TI-06b Résolution avec résumé : RESOLVED, date de résolution, indicateur SLA
+- TI-07 Le demandeur évalue puis clôture ; le ticket devient non modifiable
+- TI-11 Tableau de bord : indicateurs calculés et réservés au personnel
+- TI-12 Santé de l'application exposée sans authentification, métriques protégées
+- TI-13 (régression AN-08) Les listes construites à partir d'associations paresseuses répondent 200
