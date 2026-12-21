@@ -1,0 +1,71 @@
+@startuml
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F3FAF6
+  BorderColor #1F9D5A
+  HeaderBackgroundColor #E3F1EA
+  FontColor #032D42
+}
+skinparam ArrowColor #1F3A4A
+hide circle
+hide methods
+title Paquet « tickets » : cycle de vie et engagements de service
+
+class Ticket {
+  reference : String
+  type : TicketType
+  title : String
+  description : String
+  impact : short
+  urgency : short
+  priority : Priority
+  status : TicketStatus
+  responseDueAt : Instant
+  resolutionDueAt : Instant
+  firstResponseAt : Instant
+  resolvedAt : Instant
+  slaResponseBreached : boolean
+  slaResolutionBreached : boolean
+  resolutionSummary : String
+  closedAt : Instant
+  satisfactionScore : Short
+}
+class TicketComment {
+  content : String
+  internal : boolean
+  createdAt : Instant
+}
+class TicketHistory {
+  field : String
+  oldValue : String
+  newValue : String
+  changedAt : Instant
+}
+class SlaPolicy {
+  priority : Priority
+  responseMinutes : int
+  resolutionMinutes : int
+}
+class TicketSequence {
+  year : int
+  lastValue : int
+}
+class User <<paquet référentiels>> {
+  fullName : String
+  role : Role
+}
+class Category <<paquet référentiels>> {
+  code : String
+}
+
+Ticket "1" *-- "0..*" TicketComment
+Ticket "1" *-- "0..*" TicketHistory
+Ticket "0..*" --> "1" User : demandeur
+Ticket "0..*" --> "0..1" User : technicien affecté
+Ticket "0..*" --> "0..1" Category
+Ticket ..> SlaPolicy : échéances calculées\nselon la priorité
+Ticket ..> TicketSequence : référence\nINC/REQ-AAAA-NNNNN
+TicketComment "0..*" --> "1" User : auteur
+@enduml

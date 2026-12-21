@@ -4,7 +4,7 @@
 <<<pagebreak>>>
 # Bibliographie
 
-Style de citation : auteur-date (norme APA, 7e édition), à confirmer avec l'encadreur. Seuls les documents effectivement consultés sont référencés ; les pages web ont été consultées en novembre 2026.
+Style de citation : auteur-date (norme APA, 7e édition). Chaque référence est appelée au moins une fois dans le texte ; les pages web ont été consultées en novembre 2026, et les avis de sécurité le 21 décembre 2026.
 
 AXELOS. (2019). *ITIL Foundation: ITIL 4 Edition*. The Stationery Office.
 
@@ -30,11 +30,17 @@ Sommerville, I. (2016). *Software Engineering* (10e éd.). Pearson.
 
 Angular. (2026). *Angular documentation*. https://angular.dev
 
-Anthropic. (2026). *Claude Developer Platform — Tool use*. https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
+Anthropic. (2026a). *Claude Developer Platform — Tool use*. https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
 
-Anthropic. (2026). *Pricing*. https://docs.claude.com/en/docs/about-claude/pricing
+Anthropic. (2026b). *API credits for Max and Team plans*. https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers
 
-Aqua Security. (2026). *Trivy documentation*. https://trivy.dev
+Anthropic. (2026c). *Pricing*. https://docs.claude.com/en/docs/about-claude/pricing
+
+Apache Software Foundation. (2026). *Apache Tomcat 11.x vulnerabilities*. https://tomcat.apache.org/security-11.html
+
+Aqua Security. (2026a, 19 mars). *Trivy ecosystem supply chain was briefly compromised* (avis GHSA-69fq-xp46-6x23). https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23
+
+Aqua Security. (2026b). *Trivy documentation*. https://trivy.dev
 
 Docker. (2026). *Docker documentation*. https://docs.docker.com
 
@@ -44,7 +50,7 @@ Freshworks. (2026). *Freshservice pricing*. https://www.freshworks.com/freshserv
 
 GitHub. (2026). *GitHub Actions documentation*. https://docs.github.com/actions
 
-GLPI Project / Teclib'. (2025, 30 septembre). *GLPI 11 is out!* https://www.glpi-project.org/en/glpi-11-is-out/
+GLPI Project. (2025, 30 septembre). *GLPI 11 is out!* https://www.glpi-project.org/en/glpi-11-is-out/
 
 Neon. (2026). *Plans and billing — Free plan limits*. https://neon.com/docs/introduction/plans
 
@@ -56,15 +62,19 @@ OWASP Foundation. (2025). *OWASP Top 10 for Large Language Model Applications 20
 
 PostgreSQL Global Development Group. (2026). *PostgreSQL 16 documentation*. https://www.postgresql.org/docs/16/
 
+PostgreSQL JDBC Project. (2026, 6 juillet). *PostgreSQL JDBC 42.7.12 Security Release* (CVE-2026-54291). https://postgresql.org/about/news/postgresql-jdbc-42712-security-release-3340/
+
 Redgate. (2026). *Flyway documentation*. https://documentation.red-gate.com/flyway
 
 Render. (2026). *Deploy for free — Free instance types*. https://render.com/docs/free
 
 Spring. (2025). *Spring Boot 4.0 Migration Guide*. https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
 
-Spring. (2026). *Spring Boot reference documentation*. https://docs.spring.io/spring-boot/
+Spring. (2026a). *Spring Boot reference documentation*. https://docs.spring.io/spring-boot/
 
-Spring. (2026). *Spring Security reference*. https://docs.spring.io/spring-security/reference/
+Spring. (2026b, 20 août). *CVE-2026-47884: Spring Framework improper path limitation in XsltView*. https://spring.io/security/cve-2026-47884
+
+Spring. (2026c). *Spring Security reference*. https://docs.spring.io/spring-security/reference/
 
 Wiggins, A. (2017). *The Twelve-Factor App*. https://12factor.net
 

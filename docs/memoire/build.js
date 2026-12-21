@@ -55,7 +55,8 @@ function seqField(label, n) {
 }
 
 function caption(label, n, text, before, after) {
-  const src = /source|réalisation|capture/i.test(text) ? '' : ' (réalisation personnelle)';
+  // Mention de source par défaut : le projet lui-même (les tableaux et figures ont été produits avec l'assistant d'IA, voir section 6.6)
+  const src = /\bsources?\b|source :/i.test(text) ? '' : ' (source : projet ITSN)';
   return new D.Paragraph({
     style: label === 'Tableau' ? 'CaptionTableau' : 'CaptionFigure', keepNext: label === 'Tableau', alignment: D.AlignmentType.CENTER,
     spacing: { before, after },
@@ -108,7 +109,7 @@ async function image(token) {
     const buf = fs.readFileSync(file);
     const meta = await sharp(buf).metadata();
     let w = CONTENT_W_PX, h = Math.round((meta.height / meta.width) * w);
-    const maxH = Math.round((20 / 2.54) * 96); // 20 cm
+    const maxH = Math.round((22 / 2.54) * 96); // 22 cm : un diagramme vertical occupe une page
     if (h > maxH) { h = maxH; w = Math.round((meta.width / meta.height) * h); }
     out.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, keepNext: true, spacing: { before: 200, after: 0, line: 240, lineRule: D.LineRuleType.AUTO },
       children: [new D.ImageRun({ type: 'png', data: buf, transformation: { width: w, height: h } })] }));
@@ -275,7 +276,14 @@ async function main() {
   let cur = front;
   const push = (x) => cur.push(...(Array.isArray(x) ? x : [x]));
 
-  for (const tok of tokens) {
+  for (let ti = 0; ti < tokens.length; ti++) {
+    const tok = tokens[ti];
+    // Marqueurs de mise en page : un paragraphe peut en contenir plusieurs, un par ligne (ex. « pagebreak » suivi de « tdm »)
+    const lines = tok.type === 'paragraph' ? tok.text.trim().split(/\n+/).map((l) => l.trim()) : [];
+    if (lines.length > 1 && lines.every((l) => /^<<<(\w+)>>>$/.test(l))) {
+      tokens.splice(ti + 1, 0, ...lines.map((l) => ({ type: 'paragraph', text: l, tokens: [] })));
+      continue;
+    }
     if (tok.type === 'paragraph' && /^<<<(\w+)>>>$/.test(tok.text.trim())) {
       const marker = tok.text.trim().slice(3, -3);
       if (marker === 'pagebreak') push(pageBreak());

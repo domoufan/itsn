@@ -1,0 +1,82 @@
+@startuml
+left to right direction
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam actorBorderColor #032D42
+skinparam actorBackgroundColor #EEF7F2
+skinparam usecase {
+  BackgroundColor #EEF7F2
+  BorderColor #1F9D5A
+  FontColor #032D42
+}
+skinparam rectangle {
+  BorderColor #032D42
+  FontColor #032D42
+}
+skinparam ArrowColor #1F3A4A
+
+actor "Demandeur\n(client)" as D
+actor "Personnel\nSénéTech" as P
+actor "Technicien" as T
+actor "Responsable\nsupport" as M
+actor "Administrateur" as A
+actor "Service d'IA\n(API Claude)" as IA <<système>>
+
+T -up-|> P
+M -up-|> P
+A -up-|> M
+
+rectangle "ITSN" {
+  rectangle "Demandes" {
+    usecase "S'authentifier" as UC1
+    usecase "Créer un ticket" as UC2
+    usecase "Suivre et commenter\nses tickets" as UC3
+    usecase "Évaluer, clôturer\nou rouvrir" as UC4
+    usecase "Consulter la base\nde connaissances" as UC5
+  }
+  rectangle "Traitement" {
+    usecase "Prendre en charge,\nrésoudre un ticket" as UC9
+    usecase "Planifier une\nintervention" as UC10
+    usecase "Rédiger un\ncompte rendu" as UC11
+    usecase "Gérer l'inventaire" as UC12
+    usecase "Rédiger un article" as UC13
+  }
+  rectangle "Pilotage et triage" {
+    usecase "Consulter le\ntableau de bord" as UC14
+    usecase "Affecter un ticket" as UC6
+    usecase "Lancer le triage IA" as UC7
+    usecase "Proposer catégorie,\npriorité, technicien" as UCX
+    usecase "Valider une\nproposition IA" as UC8
+  }
+  rectangle "Administration" {
+    usecase "Gérer comptes,\nsites et SLA" as UC15
+  }
+}
+
+D --> UC1
+D --> UC2
+D --> UC3
+D --> UC4
+D --> UC5
+P --> UC1
+P --> UC2
+P --> UC5
+P --> UC14
+P --> UC7
+P --> UC10
+P --> UC9
+T --> UC11
+T --> UC12
+T --> UC13
+M --> UC6
+M --> UC8
+A --> UC15
+UC7 .> UCX : <<include>>
+UCX --> IA
+UC8 .> UC6 : <<extend>>
+note right of A
+  L'administrateur hérite des
+  droits du responsable support.
+end note
+@enduml

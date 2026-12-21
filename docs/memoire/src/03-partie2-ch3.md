@@ -21,7 +21,7 @@ Tableau : Comparaison des démarches de gestion de projet
 | Scrum | Itérations courtes (sprints) produisant un incrément utilisable, backlog priorisé, revue et rétrospective | Incrément démontrable à chaque itération ; priorisation continue ; absorption des imprévus | Rôles et cérémonies dimensionnés pour une équipe de trois à neuf personnes ; formalisme excessif pour une très petite équipe |
 | Kanban | Flux continu, limitation du travail en cours, tableau visuel | Très léger ; adapté à une personne | Pas de cadence ni de jalon intermédiaire : risque de dérive sans revue régulière |
 
-Le choix s'est porté sur une **démarche itérative et incrémentale inspirée de Scrum, adaptée à une très petite équipe**, combinée à la traçabilité exigences → composants → tests empruntée au cycle en V. Concrètement : un backlog unique constitué des exigences du chapitre 2 ; des itérations d'une semaine se terminant par un incrément exécutable et un point d'avancement ; une revue avec l'encadreur à chaque jalon ; un tableau Kanban (GitHub Projects) pour visualiser le travail en cours. Les cérémonies sont réduites à l'essentiel : planification en début d'itération, revue en fin d'itération, rétrospective consignée en quelques lignes dans le journal de projet. Cette hybridation est cohérente avec les recommandations du Guide Scrum (Schwaber et Sutherland, 2020), qui présente Scrum comme un cadre volontairement incomplet à compléter selon le contexte, et avec la pratique courante des projets étudiants.
+Le choix s'est porté sur une **démarche itérative et incrémentale inspirée de Scrum, adaptée à une très petite équipe**, combinée à la traçabilité exigences → composants → tests empruntée au cycle en V. Concrètement : un backlog unique constitué des exigences du chapitre 2, priorisées ; un découpage en six itérations, chacune devant se terminer par un incrément exécutable ; un journal de projet qui consigne ce qui a été fait et décidé (annexe B). Les cérémonies de Scrum (planification, revue, rétrospective) n'ont pas été tenues comme des réunions : la seule revue externe est la prélecture, et le planning réalisé (plus loin dans ce chapitre) montre que les itérations prévues ont en pratique été très resserrées. Cette adaptation reste dans l'esprit du Guide Scrum (Schwaber et Sutherland, 2020), qui se présente comme un cadre volontairement incomplet, à ajuster selon le contexte.
 
 ## Rôles et répartition des tâches
 
@@ -29,10 +29,10 @@ Tableau : Rôles dans le projet
 
 | Rôle | Titulaire | Responsabilités |
 |---|---|---|
-| Propriétaire du produit (Product Owner) | Mouhamed Diop, avec validation de l'encadreur | Priorisation du backlog, arbitrage du périmètre, acceptation des incréments |
+| Propriétaire du produit (Product Owner) | Mouhamed Diop | Priorisation du backlog, arbitrage du périmètre, acceptation des incréments |
 | Équipe de réalisation | Mouhamed Diop | Conception, développement, tests, intégration, documentation |
-| Encadreur | M. Birane Baila Wane | Validation du cadrage, des choix techniques et des livrables ; relecture |
-| Assistant IA (Claude, Anthropic) | Outil | Exploration de pistes, génération de code et de tests soumis à relecture, amélioration de la langue ; usages consignés en annexe |
+| Encadreur | M. Birane Baila Wane | Direction du mémoire ; avis sur le document (la prélecture du 17/12/2026 en est la trace écrite) |
+| Assistant IA (Claude, Anthropic) | Outil | Production de la plus grande partie du code, des tests, des diagrammes et de la rédaction, sur instructions de l'étudiant ; répartition détaillée en section 6.6 et en annexes A et B |
 
 
 ## Outils de suivi et gestion des versions
@@ -47,7 +47,7 @@ Tableau : Rôles dans le projet
 
 Le planning prévisionnel a été établi le 8 novembre 2026 à partir des échéances du canevas. Il distingue cinq flux de travail menés en parallèle et trois jalons imposés.
 
-![Planning prévisionnel du projet et jalons imposés par le canevas (réalisation personnelle, Mermaid)](../diagrams/11-gantt.png)
+![Planning prévisionnel du projet et jalons imposés par le canevas (diagramme produit avec l'assistant d'IA, source Mermaid versionnée)](../diagrams/11-gantt.png)
 
 Tableau : Planning prévu et réalisé par itération
 

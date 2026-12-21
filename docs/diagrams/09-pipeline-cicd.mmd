@@ -1,4 +1,4 @@
-flowchart LR
+flowchart TB
     classDef s fill:#fff,stroke:#1F3A4A,color:#111
     classDef g fill:#dcfce7,stroke:#15803d,color:#111
     classDef h fill:#fef3c7,stroke:#b45309,color:#111
@@ -14,6 +14,6 @@ flowchart LR
     subgraph CD["Workflow CD (cd.yml)"]
         R[Résolution de la version<br/>sha7]:::s --> STG[Préproduction<br/>deploy hook Render<br/>+ smoke-test.sh]:::g
         STG --> AP{{Approbation humaine<br/>environnement « production »}}:::h
-        AP --> PRD[Production<br/>promotion du MÊME artefact<br/>+ smoke-test.sh]:::g
+        AP --> PRD[Production<br/>même commit, image<br/>reconstruite par Render<br/>+ smoke-test.sh]:::g
     end
     PRD -. retour arrière : relancer avec le sha7 précédent .-> R

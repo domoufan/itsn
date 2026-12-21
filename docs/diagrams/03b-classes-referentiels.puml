@@ -1,0 +1,93 @@
+@startuml
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F3FAF6
+  BorderColor #1F9D5A
+  HeaderBackgroundColor #E3F1EA
+  FontColor #032D42
+}
+skinparam ArrowColor #1F3A4A
+hide circle
+hide methods
+title Paquets « référentiels », « interventions », « IA » et « audit »
+
+package "référentiels" {
+  class User {
+    fullName : String
+    email : String
+    passwordHash : String
+    role : Role
+    skills : String
+    active : boolean
+  }
+  class Site {
+    name : String
+    clientName : String
+    city : String
+  }
+  class Equipment {
+    assetTag : String
+    type : EquipmentType
+    brand : String
+    model : String
+    status : EquipmentStatus
+    warrantyEnd : LocalDate
+  }
+  class Category {
+    code : String
+    name : String
+  }
+}
+package "interventions et connaissances" {
+  class Intervention {
+    mode : InterventionMode
+    status : InterventionStatus
+    scheduledStart : Instant
+    scheduledEnd : Instant
+    report : String
+  }
+  class KnowledgeArticle {
+    title : String
+    content : String
+    tags : String
+    published : boolean
+    views : int
+  }
+}
+package "IA et audit" {
+  class AiSuggestion {
+    status : SuggestionStatus
+    suggestedImpact : Short
+    suggestedUrgency : Short
+    suggestedPriority : Priority
+    summary : String
+    rationale : String
+    model : String
+    toolCalls : int
+    inputTokens : int
+    outputTokens : int
+    estimatedCostUsd : BigDecimal
+  }
+  class AuditLog {
+    action : String
+    targetType : String
+    targetId : Long
+    createdAt : Instant
+  }
+}
+class Ticket <<paquet tickets>>
+
+User "0..*" --> "0..1" Site : rattaché à
+Equipment "0..*" --> "0..1" Site
+Ticket "0..*" --> "0..1" Site
+Ticket "0..*" --> "0..1" Equipment
+Ticket "1" *-- "0..*" Intervention
+Intervention "0..*" --> "1" User : technicien
+KnowledgeArticle "0..*" --> "0..1" Category
+Ticket "1" *-- "0..*" AiSuggestion
+AiSuggestion "0..*" --> "0..1" User : technicien proposé
+AiSuggestion "0..*" --> "0..1" User : validée par
+AuditLog "0..*" --> "0..1" User : auteur
+@enduml

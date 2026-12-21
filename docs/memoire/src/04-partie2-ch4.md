@@ -1,13 +1,13 @@
 <<<pagebreak>>>
 # Chapitre 4 — Conception fonctionnelle et technique du système
 
-Ce chapitre décrit la solution avant sa réalisation et montre comment elle répond aux exigences du chapitre 2. Il présente d'abord la conception fonctionnelle (parcours, règles métier), puis la modélisation UML, l'architecture, la sécurité et l'exploitation, et enfin les choix techniques comparés.
+Ce chapitre décrit la solution avant sa réalisation et montre comment elle répond aux exigences du chapitre 2. Il présente d'abord la conception fonctionnelle (parcours, règles métier), puis la modélisation UML (Booch et al., 2005), l'architecture, la sécurité et l'exploitation, et enfin les choix techniques comparés.
 
 ## Conception fonctionnelle
 
 ### Vue d'ensemble : diagramme de contexte
 
-![Diagramme de contexte d'ITSN : acteurs humains et systèmes externes (réalisation personnelle)](../diagrams/01-contexte.png)
+![Diagramme de contexte d'ITSN : acteurs humains et systèmes externes (diagramme produit avec l'assistant d'IA, source versionnée)](../diagrams/01-contexte.png)
 
 Le système échange avec quatre acteurs humains et deux systèmes externes. Les flux vers l'API d'intelligence artificielle ne contiennent que le contenu du ticket (titre, description, type, site, équipement) et les résultats d'outils en lecture seule ; aucune adresse e-mail, aucun mot de passe ni numéro de téléphone n'est transmis.
 
@@ -42,33 +42,35 @@ Tableau : Principales règles métier
 
 L'interface a été conçue comme un produit, avec une charte graphique explicite plutôt qu'un assemblage de composants par défaut. Les choix suivants répondent à des objectifs d'usage : un responsable support doit repérer en une seconde ce qui est critique ; un technicien sur le terrain doit lire l'écran sur un portable modeste ; un demandeur peu technique doit comprendre où en est sa demande sans formation.
 
-![Charte graphique d'ITSN : couleurs, sémantique, typographie, composants et principes de mouvement (réalisation personnelle)](../diagrams/12-charte-graphique.png)
+![Charte graphique d'ITSN : couleurs, sémantique, typographie, composants et principes de mouvement (diagramme produit avec l'assistant d'IA, source versionnée)](../diagrams/12-charte-graphique.png)
 
 Tableau : Principes de conception de l'interface et leur traduction
 
 | Principe | Traduction dans ITSN |
 |---|---|
-| Identité : univers ServiceNow (vert lumineux sur bleu nuit) | Navigation latérale en dégradé bleu nuit (#032D42 → #021C2A) ; vert primaire #1F9D5A pour les actions (contraste AA sur blanc) ; vert « Now » #62D84E réservé aux accents (indicateur actif, logo) |
+| Identité propre à ITSN (vert d'action sur bleu nuit) | Navigation latérale en dégradé bleu nuit (#032D42 → #021C2A) ; vert d'action #1F9D5A pour les boutons et les liens (contraste AA sur blanc) ; vert éclat #62D84E réservé aux accents (indicateur actif, logo) ; aucune reprise de l'identité visuelle d'un éditeur du marché |
 | Hiérarchie visuelle | Titre de page en Inter 800, cartes à coins arrondis (14 px) et ombre douce, en-têtes de tableau sombres, références de tickets en police à chasse fixe |
 | Couleur jamais seule | Priorités et états portés par un badge « point + texte » ; palette sémantique fixe (P1 rouge, P2 orange, P3 bleu, P4 vert) identique partout |
 | Mouvement au service du sens | Entrée de page en fondu (600 ms), apparition en cascade des cartes, compteurs animés, anneaux SLA et barres qui se remplissent ; la pulsation est réservée aux éléments critiques (P1, étape en cours) ; respect du réglage système « réduire les animations » |
 | Retour immédiat | Messages de succès et d'erreur lisibles, détail par champ en cas de saisie invalide, squelettes de chargement, états vides illustrés avec une phrase d'orientation |
 | Autonomie du demandeur | Fil d'étapes (Nouveau → Affecté → En cours → Résolu → Clôturé) en tête de chaque ticket ; engagements de service exprimés en temps restant (« dans 7 h 51 min ») |
-| Performance perçue et connectivité | Polices (Inter, JetBrains Mono) et icônes auto-hébergées : aucune dépendance à un service externe au chargement ; écrans chargés à la demande (bundle initial de 95 Ko transférés) |
+| Performance perçue et connectivité | Polices (Inter, JetBrains Mono) et icônes auto-hébergées : aucune dépendance à un service externe au chargement ; écrans chargés à la demande (bundle initial de 360 Ko, soit 95 Ko transférés après compression, mesuré le 20/12/2026) |
 
-Les maquettes basse fidélité initiales ont été traduites directement en composants Angular Material personnalisés par la charte ; les captures des écrans réalisés (chapitre 6) tiennent lieu de maquettes haute fidélité.
+Aucune maquette basse fidélité n'a été produite : les écrans ont été construits directement en composants Angular Material à partir des parcours et de la charte, puis ajustés sur captures. Les captures des écrans réalisés (chapitre 6) tiennent lieu de maquettes haute fidélité.
 
 ## Modélisation
 
 ### Diagramme de cas d'utilisation
 
-![Diagramme de cas d'utilisation (réalisation personnelle)](../diagrams/02-cas-utilisation.png)
+![Diagramme de cas d'utilisation en notation UML : l'acteur généralisé « Personnel SénéTech » porte les cas communs au technicien, au responsable et à l'administrateur (PlantUML, source versionnée)](../diagrams/02-cas-utilisation.png)
 
-Le diagramme regroupe les quinze cas d'utilisation retenus. L'authentification est commune à tous les acteurs. Les cas liés à l'IA (lancer le triage, valider une proposition) sont séparés : le premier est ouvert à tout le personnel, le second réservé au responsable et à l'administrateur, ce qui matérialise l'exigence EF-13.
+Le diagramme regroupe les seize cas d'utilisation retenus en quatre ensembles (demandes, traitement, pilotage et triage, administration). Les droits partagés par le technicien, le responsable et l'administrateur sont portés par l'acteur généralisé « Personnel SénéTech » ; l'administrateur hérite en outre des droits du responsable, conformément aux contrôles d'accès du code. Les cas liés à l'IA sont séparés : lancer le triage, ouvert à tout le personnel, inclut la proposition faite par le service d'IA (acteur secondaire) ; valider une proposition, réservé au responsable et à l'administrateur, peut étendre l'affectation, ce qui matérialise l'exigence EF-13.
 
 ### Diagramme de classes
 
-![Diagramme de classes du domaine (réalisation personnelle)](../diagrams/03-classes.png)
+![Diagramme de classes, paquet « tickets » : cycle de vie, commentaires, historique et engagements de service (PlantUML, source versionnée)](../diagrams/03a-classes-tickets.png)
+
+![Diagramme de classes, paquets « référentiels », « interventions et connaissances », « IA et audit » (PlantUML, source versionnée)](../diagrams/03b-classes-referentiels.png)
 
 Le modèle s'articule autour de la classe `Ticket`, reliée au demandeur et au technicien (deux associations vers `User`), à une `Category`, à un `Site` et éventuellement à un `Equipment`. Le ticket compose ses `TicketComment`, `TicketHistory`, `Intervention` et `AiSuggestion` : la suppression d'un ticket entraînerait celle de ses éléments (en pratique, les tickets ne sont jamais supprimés). La politique `SlaPolicy` n'est pas liée par une association persistante mais consultée selon la priorité au moment du calcul des échéances, ce qui permet de modifier les délais sans altérer les tickets existants. Le `TicketSequence` (non représenté) porte le compteur annuel des références.
 
@@ -76,17 +78,17 @@ Adaptation au parcours : le modèle est volontairement limité à quatorze class
 
 ### Diagramme d'états du ticket
 
-![Diagramme d'états-transitions du ticket (réalisation personnelle)](../diagrams/04-etats-ticket.png)
+![Diagramme d'états-transitions du ticket (diagramme produit avec l'assistant d'IA, source versionnée)](../diagrams/04-etats-ticket.png)
 
 Sept états et douze transitions sont autorisés. Les états « Clôturé » et « Annulé » sont terminaux. La réouverture (Résolu → En cours) est réservée au demandeur et au responsable et efface la date de résolution, ce qui réinitialise le calcul du SLA de résolution. Chaque transition produit une entrée d'historique.
 
 ### Diagrammes de séquence
 
-![Diagramme de séquence : création d'un ticket (réalisation personnelle)](../diagrams/05-sequence-creation.png)
+![Diagramme de séquence : création d'un ticket (diagramme produit avec l'assistant d'IA, source versionnée)](../diagrams/05-sequence-creation.png)
 
 La création illustre la chaîne complète : validation syntaxique au niveau du contrôleur, génération de la référence sous verrou pessimiste (deux créations simultanées obtiennent des numéros distincts), calcul de la priorité, calcul des échéances, persistance, historique, notification.
 
-![Diagramme de séquence : triage par l'agent IA et revue humaine (réalisation personnelle)](../diagrams/06-sequence-triage-ia.png)
+![Diagramme de séquence : triage par l'agent IA et revue humaine (diagramme produit avec l'assistant d'IA, source versionnée)](../diagrams/06-sequence-triage-ia.png)
 
 Le triage montre les deux temps du pipeline agentique : l'exécution bornée de l'agent (garde-fous, boucle d'appels d'outils, validation de la sortie) qui produit une proposition en attente, puis la décision humaine qui seule modifie le ticket. L'alternative « repli heuristique » matérialise la solution de secours exigée par le canevas.
 
@@ -94,9 +96,9 @@ Le triage montre les deux temps du pipeline agentique : l'exécution bornée de 
 
 ### Composants, interfaces et flux
 
-![Architecture logicielle d'ITSN (réalisation personnelle)](../diagrams/07-architecture.png)
+![Architecture logicielle d'ITSN (diagramme produit avec l'assistant d'IA, source versionnée)](../diagrams/07-architecture.png)
 
-L'architecture est une architecture **client-serveur à trois niveaux** : une application monopage Angular servie par nginx, une API REST Spring Boot organisée en couches (sécurité, contrôleurs, services, persistance), une base PostgreSQL. Le choix d'une **application monolithique modulaire** plutôt que de microservices est délibéré : pour une PME et une équipe réduite, un seul déployable simplifie l'exploitation, les transactions et les tests ; les modules (auth, ticket, intervention, catalog, kb, dashboard, ai) sont séparés en paquets Java pour préserver la possibilité d'une extraction ultérieure.
+L'architecture est une architecture **client-serveur à trois niveaux** : une application monopage Angular servie par nginx, une API REST Spring Boot (Spring, 2026a) organisée en couches (sécurité, contrôleurs, services, persistance ; Fowler, 2002), une base PostgreSQL. Le choix d'une **application monolithique modulaire** plutôt que de microservices est délibéré (Newman, 2019) : pour une PME et une équipe réduite, un seul déployable simplifie l'exploitation, les transactions et les tests ; les modules (auth, ticket, intervention, catalog, kb, dashboard, ai) sont séparés en paquets Java pour préserver la possibilité d'une extraction ultérieure.
 
 Tableau : Composants du backend et responsabilités
 
@@ -118,7 +120,7 @@ L'**interface** entre le frontend et le backend est une API REST JSON documenté
 
 ### Stockage
 
-Le **schéma relationnel** (treize tables) est géré exclusivement par des migrations Flyway versionnées ; Hibernate se contente de valider la correspondance (`ddl-auto: validate`), ce qui garantit que le schéma de production est celui qui a été relu et testé. Les choix notables : horodatages en `TIMESTAMPTZ` (UTC), contraintes `CHECK` sur les énumérations et les échelles, index sur les colonnes de filtrage (état, priorité, technicien, demandeur, date), suppression en cascade des éléments composés d'un ticket, désactivation logique des utilisateurs.
+Le **schéma relationnel** (treize tables) est géré exclusivement par des migrations Flyway versionnées (Redgate, 2026) ; Hibernate se contente de valider la correspondance (`ddl-auto: validate`), ce qui garantit que le schéma de production est celui qui a été relu et testé. Les choix notables : horodatages en `TIMESTAMPTZ` (UTC), contraintes `CHECK` sur les énumérations et les échelles, index sur les colonnes de filtrage (état, priorité, technicien, demandeur, date), suppression en cascade des éléments composés d'un ticket, désactivation logique des utilisateurs.
 
 ### Environnements et dépendances
 
@@ -126,7 +128,7 @@ Tableau : Environnements
 
 | Environnement | Rôle | Base de données | Particularités |
 |---|---|---|---|
-| Développement local | Développement et démonstration hors ligne | PostgreSQL 16 en conteneur (docker compose) | Mailpit capture les e-mails ; données de démonstration ; IA en simulation par défaut |
+| Développement local | Développement et démonstration hors ligne | PostgreSQL 16 en conteneur (docker compose ; PostgreSQL Global Development Group, 2026 ; Docker, 2026) | Mailpit capture les e-mails ; données de démonstration ; IA en simulation par défaut |
 | Test (CI) | Exécution automatisée des tests | PostgreSQL 16 en service GitHub Actions | Profil `test`, schéma recréé à chaque exécution, données de démonstration désactivées |
 | Préproduction | Validation avant mise en production | Neon, branche `staging` | Même image Docker que la production ; données de démonstration |
 | Production | Exploitation | Neon, branche `main` | Image promue depuis la préproduction ; IA activée avec budget |
@@ -135,7 +137,7 @@ Tableau : Environnements
 
 ### Authentification et autorisations
 
-L'API est **sans état** : après connexion (e-mail et mot de passe vérifié contre un condensat BCrypt de coût 12), le serveur émet un **JWT signé en HMAC-SHA256** (RFC 7519) contenant l'identifiant, le nom, l'e-mail et le rôle, valable huit heures. Le client le présente dans l'en-tête `Authorization: Bearer`. Spring Security vérifie la signature et l'expiration, puis dérive les autorisations du rôle. Les règles d'accès sont déclarées à deux niveaux : par URL (`/api/**` authentifié, `/actuator/**` réservé à l'administrateur, documentation et sondes de santé publiques) et par méthode (`@PreAuthorize`) ou dans les services pour les règles dépendant des données (un demandeur et « ses » tickets). Le choix d'un secret HMAC plutôt que d'une paire de clés RSA tient à la simplicité : un seul service émet et vérifie les jetons.
+L'API est **sans état** : après connexion (e-mail et mot de passe vérifié contre un condensat BCrypt de coût 12), le serveur émet un **JWT signé en HMAC-SHA256** (RFC 7519 ; Jones et al., 2015) contenant l'identifiant, le nom, l'e-mail et le rôle, valable huit heures. Le client le présente dans l'en-tête `Authorization: Bearer`. Spring Security (Spring, 2026c) vérifie la signature et l'expiration, puis dérive les autorisations du rôle. Les règles d'accès sont déclarées à deux niveaux : par URL (`/api/**` authentifié, `/actuator/**` réservé à l'administrateur, documentation et sondes de santé publiques) et par méthode (`@PreAuthorize`) ou dans les services pour les règles dépendant des données (un demandeur et « ses » tickets). Le choix d'un secret HMAC plutôt que d'une paire de clés RSA tient à la simplicité : un seul service émet et vérifie les jetons.
 
 ### Protection des données
 
@@ -147,7 +149,7 @@ Un **journal d'audit** (`audit_log`) enregistre les connexions réussies et éch
 
 ### Principaux risques de sécurité et mesures
 
-Tableau : Risques de sécurité (référence : OWASP Top 10, édition 2021) et mesures prévues
+Tableau : Risques de sécurité et mesures prévues (sources : OWASP Foundation, 2021 ; OWASP Foundation, 2025)
 
 | Risque | Mesure de conception |
 |---|---|
@@ -160,7 +162,7 @@ Tableau : Risques de sécurité (référence : OWASP Top 10, édition 2021) et m
 | Identification et authentification (A07) | Expiration des jetons ; journalisation des échecs ; politique de mots de passe |
 | Défaut d'intégrité logicielle (A08) | Artefacts versionnés par empreinte de commit ; même commit promu entre environnements, image reconstruite par l'hébergeur à partir de ce commit (écart décrit au chapitre 8) ; actions de la CI épinglées sur une version |
 | Journalisation insuffisante (A09) | Journal d'audit ; journaux applicatifs ; métriques |
-| Risques propres aux LLM (OWASP Top 10 pour les applications LLM, 2025 : injection de prompt, consommation non bornée) | Contenu traité comme donnée ; outils en lecture seule ; validation de la sortie ; limites d'appels, de jetons, de délai et de budget ; validation humaine |
+| Risques propres aux LLM (OWASP Top 10 pour les applications LLM, OWASP Foundation, 2025 : injection de prompt, y compris indirecte par les données traitées, Greshake et al., 2023 ; consommation non bornée) | Contenu traité comme donnée ; outils en lecture seule ; validation de la sortie ; limites d'appels, de jetons, de délai et de budget ; validation humaine |
 
 ## Choix techniques
 
@@ -168,12 +170,12 @@ Tableau : Choix techniques, versions, alternatives étudiées
 
 | Domaine | Choix retenu (version) | Alternatives étudiées | Raisons du choix | Contraintes et limites |
 |---|---|---|---|---|
-| Langage et cadriciel serveur | Java 21 (LTS), Spring Boot 4.0 (Spring Framework 7, Spring Security 7, Hibernate 7) | PHP / Laravel ; Node.js / NestJS ; Python / Django | Pile maîtrisée par l'auteur et enseignée dans la formation ; écosystème complet (sécurité, JPA, validation, Actuator) ; typage fort ; version courante bénéficiant du support | Démarrage plus lourd qu'un cadriciel interprété ; Spring Boot 4 impose des starters modulaires (`spring-boot-starter-webmvc`, `-flyway`, starters de test dédiés) |
+| Langage et cadriciel serveur | Java 21 (LTS), Spring Boot 4.0 (Spring Framework 7, Spring Security 7, Hibernate 7 ; Spring, 2025) | PHP / Laravel ; Node.js / NestJS ; Python / Django | Pile maîtrisée par l'auteur et enseignée dans la formation ; écosystème complet (sécurité, JPA, validation, Actuator) ; typage fort ; version courante bénéficiant du support | Démarrage plus lourd qu'un cadriciel interprété ; Spring Boot 4 impose des starters modulaires (`spring-boot-starter-webmvc`, `-flyway`, starters de test dédiés) |
 | Base de données | PostgreSQL 16 | MySQL / MariaDB ; H2 (embarqué) | Robustesse, `TIMESTAMPTZ`, contraintes `CHECK`, disponibilité d'offres managées gratuites (Neon) ; identique en test, développement et production | Pas de recherche plein texte avancée exploitée (recherche par `LIKE` suffisante au volume visé) |
 | Migrations | Flyway (starter Spring Boot 4) | Liquibase ; génération automatique Hibernate | Scripts SQL lisibles et relus ; historique des versions ; discipline de migrations additives pour le retour arrière | — |
-| Cadriciel client | Angular 22 (composants autonomes, signaux) + Angular Material | React ; Vue.js ; Blade/Thymeleaf côté serveur | Structure imposée adaptée à une application de gestion ; bibliothèque de composants accessibles ; TypeScript ; outillage de test intégré (Vitest) | Courbe d'apprentissage ; poids initial du bundle (environ 330 Ko compressés à 92 Ko) |
+| Cadriciel client | Angular 22 (composants autonomes, signaux ; Angular, 2026) + Angular Material | React ; Vue.js ; Blade/Thymeleaf côté serveur | Structure imposée adaptée à une application de gestion ; bibliothèque de composants accessibles ; TypeScript ; outillage de test intégré (Vitest) | Courbe d'apprentissage ; poids initial du bundle (360 Ko, soit 95 Ko transférés après compression) |
 | Authentification | JWT HS256 via Spring Security OAuth2 Resource Server (Nimbus) | Sessions serveur ; bibliothèque jjwt ; fournisseur d'identité externe (Keycloak) | API sans état adaptée à un SPA ; pas de dépendance supplémentaire ; vérification de signature et d'expiration intégrée | Révocation immédiate d'un jeton impossible avant expiration (atténuée par une durée de 8 h et la désactivation du compte) |
-| IA : fournisseur et modèle | API Anthropic (Messages, appel d'outils), modèle Claude Haiku 4.5 | Modèle local (Ollama) ; autres API (OpenAI, Mistral, Gemini) | Appel d'outils natif ; coût d'entrée faible (1 USD par million de jetons en entrée, 5 USD en sortie, grille publique consultée en novembre 2026) ; latence adaptée à une tâche de classification | Dépendance à un service externe payant, traitée par le repli heuristique et le budget plafonné ; données transmises hors du pays (limitées au strict nécessaire) |
+| IA : fournisseur et modèle | API Anthropic (Messages, appel d'outils ; Anthropic, 2026a), modèle Claude Haiku 4.5 (tarif : Anthropic, 2026c) | Modèle local (Ollama) ; autres API (OpenAI, Mistral, Gemini) | Appel d'outils natif ; coût d'entrée faible (1 USD par million de jetons en entrée, 5 USD en sortie, grille publique consultée en novembre 2026) ; latence adaptée à une tâche de classification | Dépendance à un service externe payant, traitée par le repli heuristique et le budget plafonné ; données transmises hors du pays (limitées au strict nécessaire) |
 | Conteneurisation | Docker (images multi-étapes, utilisateur non root), docker compose | Installation native | Reproductibilité ; même image en préproduction et production | — |
 | CI/CD | GitHub Actions | GitLab CI ; Jenkins | Intégré au dépôt ; gratuit pour le volume visé ; environnements avec approbation | Minutes limitées sur l'offre gratuite |
 | Hébergement | Render (services web depuis images, site statique) + Neon (PostgreSQL) | Railway ; Fly.io ; VPS (OVH, Contabo) ; Render Postgres | Offres gratuites permanentes ; déploiement depuis une image de registre ; base PostgreSQL managée avec branches et restauration ; aucune administration système | Mise en veille après 15 minutes d'inactivité (redémarrage d'environ une minute) ; pas de garantie de disponibilité ; la base Render gratuite expirant après une période limitée a été écartée au profit de Neon |
