@@ -48,7 +48,7 @@ Tableau : Journal des usages de l'IA
 | 21/11/2026 — Claude | Charte appliquée au mémoire ; diaporama et dossier de soutenance | Assistant | Relecture de l'étudiant ; remerciements corrigés à sa demande (parcours Génie logiciel) |
 | 01/12/2026 — Claude | Page de garde selon le modèle de l'école fourni par l'étudiant (drapeau, logo, encadreur) | Assistant | Rendu vérifié |
 | 20–21/12/2026 — Claude Opus 5.5 (connecteurs GitHub, Neon, Render) | Corrections R01 à R12 du rapport de prélecture : tests TI-14 à TI-18, préparation de variantes adverses, preuves de l'annexe H, réécriture de la section 6.6 et de la présente déclaration ; changement des mots de passe de démonstration en production et en préproduction, désactivation du jeu de démonstration en production | Assistant | Tests rejoués (46/46) ; suivi des corrections en annexe D |
-| 21/12/2026 — aucun outil d'IA | Démarrage local `docker compose up --build` sur le poste de l'étudiant (macOS), pour TD-01 | Étudiant | Construction et démarrage réussis ; captures transmises à l'assistant et versées en annexe H.9 |
+| 21/12/2026 — aucun outil d'IA | Démarrage local `docker compose up --build` sur le poste de l'étudiant (macOS), pour TD-01 | Étudiant | Construction, démarrage et connexion administrateur réussis ; captures transmises à l'assistant et versées en annexe H.9 |
 
 <<<pagebreak>>>
 # Annexe C — Matrice de traçabilité des exigences
@@ -86,7 +86,7 @@ Tableau : Matrice de traçabilité exigences → réalisation → tests
 | ENF-09 Performance p95 < 500 ms | Index, pagination | TP-01 — réussi : p95 31 ms (10/11/2026) — mesure locale |
 | ENF-10 Supervision | Actuator, sondes Render | TI-12, TD-02 — TI-12 réussi (10/11/2026) ; TD-02 réussi (14/11/2026 : CD 43622128103, smoke tests préproduction et production) |
 | ENF-11 Sauvegarde/restauration | Neon PITR, `pg_dump`, guide | TD-03 — réussi en local (13/11/2026) et sur Neon par restauration à un instant donné (21/12/2026) |
-| ENF-12 Reproductibilité | `docker-compose.yml`, Dockerfiles, Flyway, README | TD-01 — partiel : démarrage réussi le 21/12/2026 sur le poste de l'étudiant, poste non vierge (H.9) |
+| ENF-12 Reproductibilité | `docker-compose.yml`, Dockerfiles, Flyway, README | TD-01 — partiel : démarrage et connexion réussis le 21/12/2026 sur le poste de l'étudiant, poste non vierge (H.9) |
 | ENF-13 Livraison bloquante, même version promue | `ci.yml`, `cd.yml`, GHCR | TD-02, TD-04 — CI bloquante prouvée (14/11/2026 : 3 blocages de sécurité, run 43598035285 réussi) ; TD-02 réussi (CD 43622128103) ; TD-04 réussi (CD 43624659808, retour à `962f5d4`) — 14/11/2026 |
 | ENF-14 Ergonomie | Angular Material, libellés, badges texte + couleur, `NotifyService` | TU-F01 (réussi 08/11), TM-08 réussi (13/11/2026) ; limite : navigation non repliée sur mobile |
 
@@ -428,4 +428,8 @@ Le 21/12/2026 vers 06 h (heure de Dakar), l'étudiant a exécuté `docker compos
 
 ![Sortie de docker compose ps après le démarrage sur le poste de l'étudiant, 21/12/2026 (source : capture de l'étudiant)](../tests/2026-12-21/TD-01/docker-compose-ps.png)
 
-Ce relevé ne vaut pas TD-01 complet : le poste n'était pas vierge (dépendances Maven déjà en cache, conteneurs `db` et `mailpit` créés cinq semaines plus tôt, donc base existante), et la connexion avec un compte de démonstration n'apparaît pas sur les captures. Il établit que la construction et le démarrage fonctionnent sur une seconde machine, avec la version corrigée après la prélecture. La capture complète de la construction est conservée dans `docs/tests/2026-12-21/TD-01/`.
+L'étudiant s'est ensuite connecté à l'interface locale avec le compte de démonstration administrateur (Awa Ndiaye) et a affiché la liste des tickets ouverts : sept tickets, tous en dépassement de SLA de 35 à 43 jours, ce qui est attendu puisque la base locale contient les données de démonstration créées début novembre et que le délai court depuis.
+
+![Liste des tickets ouverts après connexion avec le compte administrateur de démonstration, poste de l'étudiant, 21/12/2026 (source : capture de l'étudiant)](../tests/2026-12-21/TD-01/connexion-admin-tickets.png)
+
+Le résultat attendu de TD-01 (quatre services démarrés, connexion possible avec les comptes de démonstration) est donc obtenu. Le test reste qualifié de partiel pour une seule raison : le poste n'était pas vierge (dépendances Maven déjà en cache, conteneurs `db` et `mailpit` créés cinq semaines plus tôt, donc base existante). Il établit que la construction, le démarrage et la connexion fonctionnent sur une seconde machine, avec la version corrigée après la prélecture. La capture complète de la construction est conservée dans `docs/tests/2026-12-21/TD-01/`.
