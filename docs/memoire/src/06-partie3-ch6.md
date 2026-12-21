@@ -154,9 +154,9 @@ La charte du chapitre 4 est implémentée dans un fichier de styles unique (`sty
 
 ### Captures d'écran des fonctionnalités importantes
 
-Les captures ci-dessous ont été réalisées le 10 novembre 2026 sur l'application exécutée localement avec le jeu de données fictives (aucune donnée réelle).
+Les captures ci-dessous ont été réalisées le 10 novembre 2026 sur l'application exécutée localement avec le jeu de données fictives (aucune donnée réelle), sauf l'écran de connexion, refait le 21 décembre 2026 après le retrait des raccourcis de démonstration de la version publiée.
 
-![Écran de connexion : présentation du produit, formulaire et raccourcis vers les comptes de démonstration (capture du 10/11/2026)](../captures/01-connexion.png)
+![Écran de connexion de la version publiée : présentation du produit et formulaire, sans raccourci ni mot de passe de démonstration (capture du 21/12/2026, construction de production ; les raccourcis ne subsistent qu'en développement local)](../captures/01-connexion.png)
 
 ![Tableau de bord du responsable : indicateurs animés, anneaux de respect des SLA, répartition par priorité, charge des techniciens, catégories (capture du 10/11/2026)](../captures/02-tableau-de-bord.png)
 
@@ -223,11 +223,31 @@ Tableau : Difficultés rencontrées et solutions apportées
 
 ## Réalisations personnelles, composants tiers et éléments assistés par IA
 
-Conformément au cadre d'usage de l'IA, les contributions sont distinguées comme suit.
+Ce projet a été mené avec un assistant d'IA (Claude, Anthropic) qui a produit l'essentiel du code et des brouillons, et qui a exécuté lui-même une partie des opérations (tests, création des services cloud, déclenchement des déploiements) au moyen de connecteurs GitHub, Render et Neon autorisés par l'étudiant. Le tableau ci-dessous attribue chaque étape à son auteur, ligne à ligne avec le journal de l'annexe B ; il remplace la répartition en trois catégories de la version de prélecture, qui rangeait à tort parmi les réalisations personnelles l'étude de cas, le référentiel d'exigences, l'exécution des tests et le déploiement (réserve R10).
 
-- **Réalisations personnelles** : formulation du problème, étude de cas, référentiel d'exigences, choix d'architecture et choix techniques, règles métier, conception du pipeline agentique et de ses garde-fous, relecture, exécution et correction de l'ensemble du code et des tests, déploiement, rédaction et validation du mémoire.
-- **Composants tiers** (licences libres ou gratuites, utilisés sans modification) : Spring Boot et ses modules, Hibernate, Flyway, PostgreSQL, springdoc, Angular et Angular Material, Vitest, Docker, nginx, Mailpit, Trivy, Mermaid.
-- **Éléments assistés par IA** : squelette du projet, première version d'une large part du code Java et TypeScript, des tests, des diagrammes Mermaid, des fichiers de configuration (Docker, GitHub Actions, Render) et des brouillons de rédaction, produits avec l'assistant Claude (Anthropic) à partir des spécifications établies par l'étudiant, puis **relus, exécutés, testés et adaptés**. Le détail des usages (dates, objets, vérifications) figure dans le journal en annexe. L'étudiant assume la responsabilité de l'ensemble et est en mesure d'expliquer chaque composant.
+Tableau : Répartition des réalisations entre l'étudiant et l'assistant d'IA
+
+| Étape | Réalisé par l'étudiant | Réalisé par l'assistant | Contrôle effectué |
+|---|---|---|---|
+| Sujet et cadrage | Choix du sujet ; décisions sur le contexte (organisation fictive), la pile (Spring Boot, Angular), l'hébergement (gratuit, GitHub Actions) et le fournisseur d'IA | Analyse du canevas, plan de travail, questions de cadrage | Réponses de l'étudiant intégrées au cadrage (08/11) |
+| Étude de cas, acteurs, 32 exigences | Acceptation de la proposition | Proposition de SénéTech Services, des acteurs, du périmètre et des 32 exigences avec leurs critères (08/11) | Relecture par l'étudiant ; aucune validation par un praticien (limite, section 2.1) |
+| Conception (UML, architecture, choix comparés) | Validation des choix | Diagrammes, comparaisons d'alternatives, modèle de données | Diagrammes recoupés avec le code par l'assistant |
+| Charte graphique et interface | Demande d'une interface plus vivante et choix de la dominante verte ; demande de renommage en ITSN | Charte, thème, composants, écrans | Retours de l'étudiant sur les captures |
+| Code backend, frontend, configuration | — | Génération de l'ensemble du code, des Dockerfiles et des workflows | Compilation et tests automatisés à chaque modification ; analyse Trivy en CI |
+| Tests automatisés (TU, TI, Vitest) | — | Écriture et exécution (40 tests le 10/11, 41 le 13/11, 46 le 20/12) | Rejoués par la CI GitHub à chaque commit |
+| Tests d'interface TM-01 à TM-08 | — | Script Playwright et exécution (13/11) | Captures datées ; anomalie AN-08 détectée et corrigée |
+| Tests de sécurité, performance, restauration | — | Exécution de TS-01 à TS-06, TP-01, TD-03 | Sorties conservées dans `docs/tests/` |
+| Comptes et accès cloud | Création des comptes GitHub, Render et Neon ; dépôt rendu public ; autorisation des connecteurs | — | — |
+| Infrastructure Render et Neon | Règles de réécriture du site statique ; crochets de déploiement, secrets et variables GitHub ; environnements GitHub ; saisie de la clé d'API Anthropic | Création du projet Neon, de ses branches et des trois services Render par API ; variables d'environnement des bases (14/11) | Journaux de démarrage relus ; identifiants jamais reproduits dans le mémoire |
+| Intégration continue | — | Mise au point (sept exécutions, corrections des blocages) | Exécution 43598035285 réussie (annexe H) |
+| Livraison continue | Les trois approbations de mise en production dans GitHub | Déclenchement des exécutions CD, correction de AN-11, retour arrière | Approbations enregistrées au nom de l'étudiant (annexe H) |
+| Évaluation de l'agent (TE-01, TS-06) | — | Jeu de 30 cas et références attendues, script, workflow, exécution (14/11), analyse des écarts | Recoupement avec la table `ai_suggestions` ; référence établie par l'assistant seul (limite, section 7.5) |
+| Rédaction du mémoire | Relecture (21/11 et après le rapport de prélecture), demandes de corrections, page de garde fournie selon le modèle de l'école | Brouillons de tous les chapitres, du résumé et de l'abstract ; corrections après prélecture | Relecture de l'étudiant ; vérification ciblée de l'encadreur |
+| Soutenance | Préparation et présentation | Diaporama et dossier de préparation | — |
+
+**Composants tiers** (licences libres ou gratuites, utilisés sans modification) : Spring Boot et ses modules, Hibernate, Flyway, PostgreSQL, springdoc, Angular et Angular Material, Vitest, Playwright, Docker, nginx, Mailpit, Trivy, Mermaid.
+
+L'étudiant assume la responsabilité de l'ensemble du contenu remis. La part qui lui revient en propre est le pilotage du projet, les décisions, la configuration des comptes et des accès, l'approbation des mises en production et la relecture ; la production du code, des tests et des brouillons revient pour l'essentiel à l'assistant. Cette répartition est celle déclarée en annexe A.
 
 ## Fonctionnalités réalisées et limites connues
 

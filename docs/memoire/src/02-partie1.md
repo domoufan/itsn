@@ -31,7 +31,7 @@ Les contraintes retenues pour l'étude de cas sont celles d'une PME : budget d'e
 
 ### Responsabilités au sein du projet
 
-Le projet a été réalisé individuellement par Mouhamed Diop, étudiant en Licence professionnelle Génie logiciel à l'École 221. L'encadreur a validé le cadrage, le périmètre et les principaux choix techniques lors de points réguliers consignés au chapitre 3. L'assistance d'outils d'intelligence artificielle générative, utilisée pour l'exploration de pistes, la génération de code et de tests soumis à relecture, l'amélioration de la langue et la traduction du résumé, est détaillée dans la déclaration et le journal placés en annexe.
+Le projet a été réalisé individuellement par Mouhamed Diop, étudiant en Licence professionnelle Génie logiciel à l'École 221. Le travail a été encadré par M. Birane Baila Wane ; les échanges consignés (remise pour prélecture, rapport de prélecture) figurent au chapitre 3. Le projet a été mené avec un assistant d'intelligence artificielle générative qui a produit l'essentiel du code, des tests et des brouillons, et exécuté une partie des opérations de test et de déploiement ; la répartition exacte figure à la section 6.6, dans la déclaration et dans le journal placés en annexe.
 
 ## Section 2 — Contexte d'étude
 
@@ -100,8 +100,10 @@ Le périmètre retenu, précisé en introduction, couvre les processus ITIL de g
 L'organisation d'étude étant fictive, **aucun entretien de terrain ni questionnaire n'a été réalisé** ; le présent mémoire ne prétend donc pas rapporter des observations empiriques. Les besoins ont été établis par trois techniques complémentaires, dont les limites sont indiquées :
 
 1. **Analyse documentaire** : lecture des pratiques ITIL 4 relatives aux incidents, aux demandes et aux niveaux de service, de la norme ISO/IEC 20000-1 et de la documentation fonctionnelle des quatre solutions comparées au chapitre 1. Cette source fournit les fonctions attendues d'un centre de services et les règles métier (matrice de priorité, échéances SLA, cycle de vie d'un ticket). *Limite* : elle décrit un idéal normatif qui ne reflète pas nécessairement les arbitrages d'une PME donnée.
-2. **Construction de scénarios d'étude de cas** : rédaction de vingt-deux scénarios réalistes d'incidents et de demandes (panne d'imprimante au guichet, serveur de fichiers inaccessible, suspicion d'hameçonnage, création de compte, demande de VPN…), répartis entre sites, catégories et niveaux de gravité, et joués de bout en bout pour dériver les besoins de chaque acteur. Ces scénarios constituent le jeu de données de démonstration. *Limite* : ils reflètent la représentation que l'auteur se fait du métier, nourrie par la documentation et par des échanges informels, et non des cas réels.
+2. **Construction de scénarios d'étude de cas** : rédaction de vingt-deux scénarios réalistes d'incidents et de demandes (panne d'imprimante au guichet, serveur de fichiers inaccessible, suspicion d'hameçonnage, création de compte, demande de VPN…), répartis entre sites, catégories et niveaux de gravité, et joués de bout en bout pour dériver les besoins de chaque acteur. Ces scénarios constituent le jeu de données de démonstration. *Limite* : ils reflètent une représentation du métier construite à partir de la documentation, et non des cas réels.
 3. **Analyse des contraintes du canevas et de l'encadrement** : exigences explicites de l'établissement (déploiement CI/CD et cloud, pipeline agentique, sécurité, traçabilité) et validations de l'encadreur, qui ont conduit à retenir ou à écarter certaines fonctions.
+
+**Origine des éléments.** L'étude de cas SénéTech Services, ses acteurs, son périmètre, les vingt-deux scénarios et le référentiel des 32 exigences avec leurs critères d'acceptation ont été proposés par l'assistant d'IA le 8 novembre 2026, à partir des réponses de l'étudiant sur le contexte souhaité (organisation fictive mais réaliste d'une ESN dakaroise), la pile technique et l'hébergement. L'étudiant les a acceptés sans modification de fond ; les compléments ultérieurs (charte, nom ITSN) viennent de ses demandes. Les trente cas d'évaluation de l'agent et leurs références attendues ont également été établis par l'assistant. Aucun praticien du support n'a relu les exigences ni les références : les résultats de l'agent mesurent donc l'accord avec un seul annotateur, l'assistant lui-même, et cette limite est reprise à la section 7.5.
 
 Aucune donnée personnelle n'a été collectée. Les besoins ainsi établis sont présentés comme des **hypothèses de conception raisonnables**, à confronter à un terrain réel dans une phase ultérieure, ce qui figure parmi les perspectives du travail.
 
@@ -128,11 +130,11 @@ Tableau : Exigences fonctionnelles
 
 | Id | Exigence | Priorité | Critère d'acceptation | Tests |
 |---|---|---|---|---|
-| EF-01 | Authentifier les utilisateurs et gérer des comptes dotés d'un des quatre rôles | P1 | Connexion par e-mail et mot de passe ; un compte désactivé ne peut plus se connecter ; l'administrateur crée, modifie et désactive les comptes | TI-01, TM-01 |
-| EF-02 | Créer un ticket d'incident ou de demande avec une référence unique lisible | P1 | Référence de la forme INC-AAAA-NNNNN ou REQ-AAAA-NNNNN, unique y compris en création simultanée ; titre de 5 à 160 caractères, description de 10 à 5 000 caractères | TI-02, TU-02 |
+| EF-01 | Authentifier les utilisateurs et gérer des comptes dotés d'un des quatre rôles | P1 | Connexion par e-mail et mot de passe ; un compte désactivé ne peut plus se connecter ; l'administrateur crée, modifie et désactive les comptes | TI-01, TI-14, TM-01 |
+| EF-02 | Créer un ticket d'incident ou de demande avec une référence unique lisible | P1 | Référence de la forme INC-AAAA-NNNNN ou REQ-AAAA-NNNNN, unique y compris en création simultanée ; titre de 5 à 160 caractères, description de 10 à 5 000 caractères | TI-02, TI-15, TU-02 |
 | EF-03 | Calculer automatiquement la priorité à partir de l'impact et de l'urgence | P1 | Les neuf combinaisons impact × urgence produisent la priorité attendue par la matrice ITIL ; modification de l'impact ou de l'urgence ⇒ recalcul | TU-01, TI-02 |
 | EF-04 | Contrôler le cycle de vie du ticket par une machine à états | P1 | Seules les transitions autorisées sont acceptées ; une transition interdite renvoie une erreur 409 explicite ; la résolution exige un résumé | TU-02, TI-06 |
-| EF-05 | Calculer les échéances SLA (prise en compte, résolution) et détecter les dépassements | P1 | Échéances calculées à la création à partir de la politique de la priorité ; indicateurs de dépassement positionnés à la première réponse, à la résolution et par une tâche périodique | TU-03, TI-05, TI-06b |
+| EF-05 | Calculer les échéances SLA (prise en compte, résolution) et détecter les dépassements | P1 | Échéances calculées à la création à partir de la politique de la priorité ; indicateurs de dépassement positionnés à la première réponse, à la résolution et par une tâche périodique | TU-03, TI-05, TI-06b, TI-16 |
 | EF-06 | Permettre à l'administrateur de paramétrer les politiques SLA par priorité | P2 | Modification des délais par priorité ; refus si le délai de résolution est inférieur au délai de prise en compte | TM-02 |
 | EF-07 | Affecter ou réaffecter un ticket à un technicien actif | P1 | Réservé au responsable et à l'administrateur ; passage automatique de NEW à ASSIGNED ; notification du technicien ; historique tracé | TI-03, TI-04 |
 | EF-08 | Planifier une intervention sur site ou à distance sans conflit de créneau | P2 | Refus (409) si le technicien a déjà une intervention chevauchant le créneau ; un technicien ne planifie que pour lui-même | TM-03 |
@@ -144,7 +146,7 @@ Tableau : Exigences fonctionnelles
 | EF-14 | Offrir une base de connaissances consultable et alimentée par le personnel | P3 | Recherche plein texte simple sur titre, contenu, mots clés ; articles non publiés invisibles des demandeurs | TM-06 |
 | EF-15 | Permettre des commentaires publics et des notes internes | P2 | Les notes internes ne sont jamais renvoyées à un demandeur ; un demandeur ne peut pas créer de note interne | TI-07 |
 | EF-16 | Historiser toutes les modifications significatives d'un ticket | P2 | Chaque changement d'état, d'affectation, de catégorie, d'impact, d'urgence ou de priorité produit une entrée datée avec auteur, ancienne et nouvelle valeur | TI-04 |
-| EF-17 | Notifier par e-mail les événements clés | P3 | Création (demandeur), affectation (technicien), résolution (demandeur), dépassement SLA (technicien) ; une panne de messagerie ne bloque jamais le traitement | TM-07 |
+| EF-17 | Notifier par e-mail les événements clés | P3 | Création (demandeur), affectation (technicien), résolution (demandeur), dépassement SLA (technicien) ; une panne de messagerie ne bloque jamais le traitement | TM-07, TI-16 |
 | EF-18 | Recueillir une évaluation de satisfaction du demandeur | P3 | Note de 1 à 5, possible uniquement par le demandeur après résolution | TI-07 |
 
 ## Exigences non fonctionnelles
@@ -158,14 +160,14 @@ Tableau : Exigences non fonctionnelles
 | ENF-03 | Mots de passe protégés | P1 | Hachage BCrypt (coût 12) ; politique de complexité (10 caractères, majuscule, minuscule, chiffre) au changement | TS-02 |
 | ENF-04 | Validation des entrées et protection contre les injections | P1 | Données invalides ⇒ 400 avec détail par champ ; requêtes SQL paramétrées (JPA) ; absence de concaténation de SQL | TI-09, TS-03 |
 | ENF-05 | Secrets hors du dépôt | P1 | Aucun secret dans Git ni dans les journaux ; configuration par variables d'environnement ; analyse automatique des secrets en CI | TS-04 |
-| ENF-06 | Journalisation des actions sensibles | P2 | Connexions, échecs, changements de rôle, affectations, exécutions et décisions IA tracés avec auteur et date | TS-05 |
-| ENF-07 | Fonctionnement dégradé sans IA et maîtrise du coût | P1 | Toutes les fonctions hors triage opèrent sans clé d'API ; le triage bascule sur une simulation locale marquée comme telle ; budget journalier plafonné | TU-05, TI-20, TI-21 |
+| ENF-06 | Journalisation des actions sensibles | P2 | Connexions, échecs, changements de rôle, affectations, exécutions et décisions IA tracés avec auteur et date | TS-05, TI-18 |
+| ENF-07 | Fonctionnement dégradé sans IA et maîtrise du coût | P1 | Toutes les fonctions hors triage opèrent sans clé d'API ; le triage bascule sur une simulation locale marquée comme telle ; budget journalier plafonné | TU-05, TI-17, TI-20, TI-21 |
 | ENF-08 | Résistance aux détournements d'instructions (injection de prompt) | P2 | Le contenu du ticket est transmis comme donnée ; la sortie est validée contre les référentiels ; aucun outil d'écriture n'est exposé ; cas adverse du jeu d'évaluation non détourné | TE-01, TS-06 |
 | ENF-09 | Performance | P2 | Liste de 20 tickets filtrée en moins de 500 ms (95e centile) sur le jeu de démonstration, mesuré localement | TP-01 |
 | ENF-10 | Disponibilité et supervision | P2 | Sondes de vivacité et de disponibilité exposées ; redémarrage automatique par la plateforme d'hébergement ; limites de l'offre gratuite documentées | TD-02 |
 | ENF-11 | Sauvegarde et restauration | P2 | Procédure documentée ; test de restauration réalisé et daté | TD-03 |
 | ENF-12 | Reproductibilité | P2 | Déploiement local complet en une commande (docker compose) ; guide d'installation ; migrations de schéma versionnées | TD-01 |
-| ENF-13 | Qualité de livraison | P1 | Pipeline CI bloquant en cas d'échec de test ou de vulnérabilité critique ; artefacts versionnés ; promotion du même artefact | TD-02 |
+| ENF-13 | Qualité de livraison | P1 | Pipeline CI bloquant en cas d'échec de test ou de vulnérabilité critique ; artefacts versionnés ; promotion de la même version (même commit) entre environnements | TD-02, TD-04 |
 | ENF-14 | Ergonomie et accessibilité de base | P3 | Interface en français ; messages d'erreur lisibles ; priorités et états signalés par couleur et par texte (pas uniquement par couleur) | TM-08 |
 
 ## Périmètre retenu pour le prototype

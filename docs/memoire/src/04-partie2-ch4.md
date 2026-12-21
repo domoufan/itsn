@@ -158,7 +158,7 @@ Tableau : Risques de sécurité (référence : OWASP Top 10, édition 2021) et m
 | Mauvaise configuration (A05) | CSRF désactivé uniquement parce que l'API est sans état et sans cookie ; CORS restreint aux origines déclarées ; en-têtes de sécurité nginx ; Actuator protégé |
 | Composants vulnérables (A06) | Analyse Trivy des dépendances et des images en CI, bloquante au-delà du seuil |
 | Identification et authentification (A07) | Expiration des jetons ; journalisation des échecs ; politique de mots de passe |
-| Défaut d'intégrité logicielle (A08) | Artefacts versionnés par empreinte de commit ; même artefact promu entre environnements |
+| Défaut d'intégrité logicielle (A08) | Artefacts versionnés par empreinte de commit ; même commit promu entre environnements, image reconstruite par l'hébergeur à partir de ce commit (écart décrit au chapitre 8) ; actions de la CI épinglées sur une version |
 | Journalisation insuffisante (A09) | Journal d'audit ; journaux applicatifs ; métriques |
 | Risques propres aux LLM (OWASP Top 10 pour les applications LLM, 2025 : injection de prompt, consommation non bornée) | Contenu traité comme donnée ; outils en lecture seule ; validation de la sortie ; limites d'appels, de jetons, de délai et de budget ; validation humaine |
 

@@ -37,11 +37,11 @@ Tableau : Rôles dans le projet
 
 ## Outils de suivi et gestion des versions
 
-- **Gestion des versions** : Git, dépôt hébergé sur GitHub. Stratégie de branches simplifiée : `main` (version stable, déployée), `develop` (intégration), branches de fonctionnalité `feat/…` fusionnées par pull request. Messages de commit normalisés (préfixes `feat`, `fix`, `test`, `docs`, `ci`) afin que l'historique raconte le projet.
-- **Suivi des tâches** : GitHub Issues et GitHub Projects (tableau Kanban à trois colonnes : à faire, en cours, terminé), chaque tâche référençant l'exigence concernée.
-- **Intégration continue** : GitHub Actions exécute les tests à chaque push ; une pull request ne peut être fusionnée si les tests échouent (chapitre 8).
+- **Gestion des versions** : Git, dépôt public hébergé sur GitHub. Le travail étant individuel et mené avec un assistant, toutes les modifications ont été envoyées directement sur la branche `main`, sans branche de fonctionnalité ni pull request ; la protection vient de la CI, qui s'exécute à chaque envoi, et de l'approbation exigée avant toute mise en production. Messages de commit normalisés (préfixes `feat`, `fix`, `test`, `docs`, `ci`) ; l'historique est reproduit en annexe H.
+- **Suivi des tâches** : la liste des tâches de chaque itération a été tenue dans le journal de projet et dans la liste de tâches de l'assistant ; aucun tableau GitHub Projects ni ticket GitHub Issues n'a finalement été utilisé, contrairement à ce que prévoyait le plan initial.
+- **Intégration continue** : GitHub Actions exécute les tests et l'analyse de sécurité à chaque envoi sur `main` ; un échec interdit la publication des images et la livraison (chapitre 8).
 - **Documentation** : le mémoire et ses sources (Markdown, diagrammes Mermaid) sont versionnés dans le dossier `docs/` du même dépôt, ce qui assure la cohérence entre le code et le document.
-- **Journal de projet** : fichier `docs/JOURNAL.md` consignant, par itération, les objectifs, le réalisé, les écarts, les décisions et les validations de l'encadreur.
+- **Journal de projet** : fichier `docs/JOURNAL.md` consignant, par itération, les objectifs, le réalisé, les écarts et les décisions ; un extrait figure après le planning.
 
 ## Planification prévue et réalisée
 
@@ -56,12 +56,22 @@ Tableau : Planning prévu et réalisé par itération
 | 0 – Cadrage | 8 – 10 nov. | Analyse du canevas, étude de cas, référentiel d'exigences, choix techniques, squelette du dépôt | Réalisé le 8 nov. : étude de cas, 32 exigences, architecture, squelette backend/frontend/CI | Avance : le cadrage et le socle technique ont été produits en une journée grâce à l'assistance IA ; validation de l'encadreur à obtenir |
 | 1 – Cœur métier | 10 – 16 nov. | Tickets, SLA, affectation, machine à états, interventions, inventaire, sécurité, interface Angular | 10 nov. : backend compilé, 40 tests réussis, 2 anomalies corrigées ; charte graphique et refonte de l'interface ; tests de sécurité et de performance exécutés | En avance : le cœur métier était fonctionnel dès le 10 nov. ; l'effort s'est reporté sur l'interface et la qualité |
 | 2 – Agent IA et qualité | 13 – 20 nov. | Agent de triage, garde-fous, repli, tests unitaires et d'intégration, évaluation sur 30 cas | 13 nov. : scénarios TM automatisés (8/8), anomalie AN-08 corrigée, évaluation en mode repli ; 14 nov. : évaluation de l'agent réel en préproduction (90 triages) | En avance d'une semaine ; la priorité (59 % exact) reste sous la cible de 60 %, piste d'amélioration consignée |
-| 3 – Livraison | 17 – 24 nov. | CI/CD, images Docker, déploiement Render/Neon, smoke tests, procédure de retour arrière | 14 nov. : CI exécutée sur GitHub (7 exécutions, 4 blocages de sécurité corrigés), images publiées sur GHCR, Neon et Render provisionnés, trois services en ligne | En avance de dix jours : la CD a aussi été exécutée de bout en bout le 14 nov. (livraison approuvée, retour arrière TD-04) ; reste TD-01 sur machine vierge |
-| 4 – Mémoire v1 | 9 – 27 nov. | Rédaction complète, figures, annexes ; dépôt pour prélecture | Version du 14 nov. : chapitres complets, 20 figures, résultats de tests intégrés au fil des itérations | En cours ; relecture de l'étudiant et validation de l'encadreur à obtenir avant le 27 nov. |
-| 5 – Corrections | 28 nov. – 11 déc. | Prise en compte des retours, références vérifiées, dépôt final | [À renseigner] | [À renseigner] |
-| 6 – Soutenance | 12 – 16 déc. | Support, démonstration répétée, solution de secours (vidéo) | [À renseigner] | [À renseigner] |
+| 3 – Livraison | 17 – 24 nov. | CI/CD, images Docker, déploiement Render/Neon, smoke tests, procédure de retour arrière | 14 nov. : CI exécutée sur GitHub (7 exécutions : 3 blocages de sécurité, 2 erreurs d'outil, 1 erreur de construction, toutes corrigées), images publiées sur GHCR, Neon et Render provisionnés, trois services en ligne | En avance de dix jours : la CD a aussi été exécutée de bout en bout le 14 nov. (livraison approuvée, retour arrière TD-04) ; reste TD-01 sur machine vierge |
+| 4 – Mémoire v1 | 9 – 27 nov. | Rédaction complète, figures, annexes ; dépôt pour prélecture | 14 nov. : chapitres complets ; 21 nov. : relecture de l'étudiant, charte appliquée au document, diaporama et dossier de soutenance ; 1er déc. : page de garde selon le modèle de l'école, version de 101 pages remise pour prélecture | Remise après la date prévue du 27 nov. |
+| 5 – Corrections | 28 nov. – 11 déc. | Prise en compte des retours, références vérifiées, dépôt final | Rapport de prélecture reçu le 17 déc. (12 réserves) ; corrections du 20 au 21 déc. (annexe D) : 5 tests ajoutés, production sécurisée, variantes adverses, preuves de l'annexe H, réécriture de la déclaration IA | Décalé de dix jours par rapport au dépôt final prévu le 11 déc. ; la remise corrigée suit les modalités de l'établissement |
+| 6 – Soutenance | 12 – 16 déc. (calendrier : 16 – 28 déc.) | Support, démonstration répétée, solution de secours | Diaporama de 15 diapositives et dossier de préparation (déroulé minuté, script de démonstration, questions probables) produits le 21 nov. | Répétitions à la charge de l'étudiant |
 
-> Les lignes « À renseigner » seront complétées au fil des itérations, à partir du journal de projet et de l'historique Git, afin que le planning réalisé reflète les faits et non les intentions.
+> **Lecture de l'écart.** Le planning prévoyait des itérations d'environ une semaine ; le réalisé est concentré sur la semaine du 8 au 14 novembre, où le cadrage, le socle technique, les tests, la CI, la CD et l'évaluation de l'agent ont été produits, l'essentiel par l'assistant d'IA (section 6.6). Le reste du calendrier a servi à la relecture, à la préparation de la soutenance et aux corrections après prélecture. Les dates du réalisé sont celles de l'historique Git (annexe H.7).
+
+Tableau : Extrait du journal de projet (`docs/JOURNAL.md`)
+
+| Itération | Date | Réalisé | Écarts et décisions |
+|---|---|---|---|
+| 0 – Cadrage | 08/11/2026 | Étude de cas, 32 exigences, architecture, code du backend, du frontend, de la CI/CD et de l'agent, 11 diagrammes, mémoire v0 | Avance due à l'assistance IA |
+| 2 – Agent IA et qualité | 13/11/2026 | Script Playwright TM-01 à TM-08 (8/8), AN-08 corrigée et TI-13, 41/41, évaluation en mode repli, TD-03 en local | Interface testée par script plutôt qu'à la main |
+| 3 – Livraison | 14/11/2026 | CI exécutée (sept exécutions), images GHCR, projet Neon et trois services Render, CD de bout en bout, retour arrière | Crochets et approbations par l'étudiant |
+| 2 – Évaluation réelle | 14/11/2026 | 90 triages en préproduction, AN-09, AN-10 | Cible de priorité manquée de peu (59 %) |
+| 5 – Corrections | 20–21/12/2026 | Réserves R01 à R12 du rapport de prélecture | Suivi en annexe D |
 
 ## Risques et mesures de réduction
 
@@ -75,18 +85,16 @@ Tableau : Registre des risques
 | R4 | Montée de version des cadriciels (Spring Boot 4, Angular 22) | Moyenne | Moyen | Versions fixées dans `pom.xml` et `package.json` ; documentation officielle consultée ; tests automatisés détectant les régressions | Continu |
 | R5 | Fuite de secret dans le dépôt | Faible | Élevé | Fichier `.env` ignoré par Git ; `.env.example` sans valeur réelle ; analyse Trivy des secrets en CI ; secrets GitHub et Render | Continu |
 | R6 | Perte de données ou d'environnement de travail | Faible | Élevé | Dépôt distant poussé quotidiennement ; sauvegardes de la base de démonstration | Quotidien |
-| R7 | Dépendance excessive à l'IA, compréhension insuffisante du code | Moyenne | Élevé | Relecture et exécution de tout code généré ; tests écrits et compris ; journal des usages ; préparation de la soutenance sur chaque composant | Continu |
+| R7 | Dépendance excessive à l'IA, compréhension insuffisante du code | Élevée (risque réalisé : l'essentiel du code et des tests a été produit et exécuté par l'assistant) | Élevé | Tests automatisés rejoués par la CI ; répartition des réalisations déclarée (section 6.6, annexes A et B) ; préparation de la soutenance sur chaque composant (fiches par module) | Continu |
 | R8 | Organisation fictive jugée insuffisamment réaliste | Faible | Moyen | Scénarios issus de la documentation professionnelle ; limites explicitées ; perspective de confrontation à un terrain réel | Prélecture |
 
 ## Jalons, écarts et validations avec l'encadreur
 
-Tableau : Validations avec l'encadreur (à compléter au fil du projet)
+Tableau : Échanges avec l'encadreur
 
-| Date | Objet de la validation | Décision / remarques | Suite donnée |
+| Date | Objet | Décision / remarques | Suite donnée |
 |---|---|---|---|
-| [JJ/MM/2026] | Sujet, étude de cas fictive, périmètre, pile technique | [À renseigner] | [À renseigner] |
-| [JJ/MM/2026] | Référentiel d'exigences et architecture | [À renseigner] | [À renseigner] |
-| [JJ/MM/2026] | Démonstration de l'incrément 1 | [À renseigner] | [À renseigner] |
-| [JJ/MM/2026] | Agent IA : cas d'usage, garde-fous, évaluation | [À renseigner] | [À renseigner] |
-| [JJ/MM/2026] | Déploiement et chaîne CI/CD | [À renseigner] | [À renseigner] |
-| 27/11/2026 | Dépôt pour prélecture | — | Retours consignés en annexe (suivi des retours de prélecture) |
+| 01/12/2026 | Remise de la version de 101 pages pour prélecture | — | Rapport attendu |
+| 17/12/2026 | Rapport de prélecture | Avis « révision ciblée recommandée » ; 2 réserves prioritaires (déclaration IA, preuves) et 10 compléments | Corrections du 20 au 21/12/2026, suivi en annexe D ; vérification ciblée de l'encadreur demandée |
+
+Aucun autre point de validation formel n'a été consigné pendant la réalisation : le sujet, l'étude de cas fictive, la pile technique et les choix d'architecture ont été arrêtés par l'étudiant avec l'assistant, sans validation intermédiaire documentée de l'encadreur. Cette absence est une limite du pilotage.

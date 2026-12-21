@@ -1,9 +1,9 @@
 <<<pagebreak>>>
 # Chapitre 8 — Déploiement CI/CD et cloud
 
-Ce chapitre présente la démarche de mise en service, depuis le dépôt du code jusqu'à l'exploitation. Conformément au canevas, il distingue explicitement **ce qui a été réellement exécuté** (et prouvé), **l'architecture cible** et **les automatisations seulement proposées**. À la date du 14 novembre 2026, l'état est le suivant : la chaîne CI est **exécutée sur GitHub Actions** (exécution 43598035285 réussie après quatre blocages légitimes de l'analyse de sécurité, section 8.2) ; l'infrastructure cloud est **provisionnée et en service** sur Render (deux API et un site statique, région Francfort) et Neon (base PostgreSQL 16 à deux branches), la préproduction ayant servi à l'évaluation réelle de l'agent (chapitre 7) ; la chaîne CD a été **exécutée de bout en bout** le même jour : déploiement automatique en préproduction après la CI, smoke tests, approbation humaine, promotion du même commit en production (TD-02), puis retour arrière vers la version précédente par le même chemin (TD-04). Le tableau de la section 8.4 récapitule les preuves jointes.
+Ce chapitre présente la démarche de mise en service, depuis le dépôt du code jusqu'à l'exploitation. Conformément au canevas, il distingue explicitement **ce qui a été réellement exécuté** (et prouvé), **l'architecture cible** et **les automatisations seulement proposées**. À la date du 14 novembre 2026, l'état est le suivant : la chaîne CI est **exécutée sur GitHub Actions** (exécution 43598035285 réussie après six échecs : trois blocages par l'analyse de sécurité, deux erreurs d'outil et une erreur de construction, section 8.2) ; l'infrastructure cloud est **provisionnée et en service** sur Render (deux API et un site statique, région Francfort) et Neon (base PostgreSQL 16 à deux branches), la préproduction ayant servi à l'évaluation réelle de l'agent (chapitre 7) ; la chaîne CD a été **exécutée de bout en bout** le même jour : déploiement automatique en préproduction après la CI, smoke tests, approbation humaine, promotion du même commit en production (TD-02), puis retour arrière vers la version précédente par le même chemin (TD-04). Le tableau de la section 8.4 récapitule les preuves jointes.
 
-## 8.1 Architecture et infrastructure cloud
+## Architecture et infrastructure cloud
 
 ### Fournisseur et modèle de service
 
@@ -26,17 +26,19 @@ Le **PaaS Render** a été retenu pour l'API (deux services web construits par R
 
 ### Environnements, isolation et configuration
 
-Trois environnements sont définis (chapitre 4) : développement local (docker compose), préproduction et production. La préproduction et la production sont deux services Render distincts, chacun avec ses propres variables d'environnement et sa propre branche Neon : l'isolation est donc assurée au niveau des identifiants et des données. **La même version** (le commit `sha7` validé par la CI, dont l'image `ghcr.io/domoufan/itsn-backend:<sha7>` est l'artefact analysé) est déployée dans les deux environnements ; seule la configuration change, conformément au principe « une construction, plusieurs déploiements ». L'offre gratuite de Render ne permettant pas de déployer une image privée de GHCR, le service reconstruit l'image à partir du même `Dockerfile` et du même commit ; l'image GHCR reste l'artefact de référence (analysée par Trivy, conservée dans le registre) et `GET /actuator/info` renvoie le commit effectivement en service (variable `RENDER_GIT_COMMIT`).
+Trois environnements sont définis (chapitre 4) : développement local (docker compose), préproduction et production. La préproduction et la production sont deux services Render distincts, chacun avec ses propres variables d'environnement et sa propre branche Neon : l'isolation est donc assurée au niveau des identifiants et des données. **Le même commit** (le `sha7` validé par la CI) est déployé dans les deux environnements ; seule la configuration change. Ce n'est pas pour autant le principe strict « une construction, plusieurs déploiements » : l'offre gratuite de Render ne permettant pas de déployer une image privée de GHCR, chaque service **reconstruit l'image** à partir du même `Dockerfile` et du même commit. L'image publiée sur GHCR, que Trivy a analysée, n'est donc pas l'image qui s'exécute sur Render ; elle n'en est qu'une construction équivalente, avec le même code et les mêmes versions de dépendances fixées dans `pom.xml`, mais pas la même image de base téléchargée au même instant. Ce qui est promu entre les environnements est donc **le même commit, reconstruit par Render**, et `GET /actuator/info` renvoie le commit effectivement en service (variable `RENDER_GIT_COMMIT`). Analyser aussi l'image construite par Render, ou passer à une offre qui tire l'image de GHCR, ferait disparaître cet écart.
+
+**Comptes présents sur chaque environnement.** La base de **préproduction** contient le jeu de démonstration (14 comptes fictifs, 22 tickets d'origine et les tickets créés par l'évaluation). La base de **production** contient les mêmes 14 comptes fictifs, chargés au premier démarrage du 14 novembre ; elle ne contient aucune donnée réelle. Jusqu'au 20 décembre 2026, ces comptes utilisaient le mot de passe commun du jeu de démonstration, affiché sur l'écran de connexion et imprimé dans la version de prélecture du mémoire : un lecteur pouvait se connecter en administrateur et lancer des triages consommant le budget d'IA. Après le rapport de prélecture (réserve R08), le mot de passe des 14 comptes a été remplacé en production et en préproduction par deux mots de passe distincts, connus de l'étudiant seul ; le chargement automatique des données de démonstration a été désactivé en production (`SEED_ENABLED=false`) ; la version publiée de l'interface n'affiche plus de raccourcis ni de mot de passe, réservés au développement local. Le mot de passe de démonstration qui figure encore en annexe G ne vaut que pour une installation locale par docker compose.
 
 Tableau : Services cloud en exploitation (14/11/2026)
 
-| Service | Rôle | Identifiant Render | URL | Base Neon |
-|---|---|---|---|---|
-| `itsn-api-staging` | API, préproduction (jeu de démonstration, agent IA activé pour l'évaluation) | `srv-dbs5vp6k1f9s738c7a90` | `https://itsn-api-staging.onrender.com` | branche `staging` (`br-wild-bread-bax602hm`) |
-| `itsn-api` | API, production | `srv-dbs5vs3l550s73fhq3tg` | `https://itsn-api.onrender.com` | branche `main` (`br-sweet-mud-bav34m17`) |
-| `itsn` | Interface Angular, site statique (réécriture `/api/*` vers l'API de production) | `srv-dbs5vv49v7es73bpn3sg` | `https://itsn.onrender.com` | — |
+| Service | Rôle | URL | Base Neon |
+|---|---|---|---|
+| `itsn-api-staging` | API, préproduction (jeu de démonstration, agent IA activé pour l'évaluation) | `https://itsn-api-staging.onrender.com` | branche `staging` |
+| `itsn-api` | API, production | `https://itsn-api.onrender.com` | branche `main` |
+| `itsn` | Interface Angular, site statique (réécriture `/api/*` vers l'API de production) | `https://itsn.onrender.com` | — |
 
-Le projet Neon `itsn` (`shy-breeze-50979710`, PostgreSQL 16.16, région Francfort) a été créé par le connecteur Neon ; les identifiants de connexion ont été transmis directement aux variables d'environnement Render sans transiter par le dépôt ni par la conversation d'assistance.
+Le projet Neon `itsn` (PostgreSQL 16.16, région Francfort) a été créé par le connecteur Neon ; les identifiants de connexion ont été transmis directement aux variables d'environnement Render sans transiter par le dépôt ni par la conversation d'assistance.
 
 Tableau : Réseau, domaine, HTTPS et accès
 
@@ -45,14 +47,14 @@ Tableau : Réseau, domaine, HTTPS et accès
 | Domaine et DNS | Sous-domaines `*.onrender.com` fournis par Render ; domaine personnalisé optionnel (chapitre 5) | Enregistrement CNAME si domaine personnalisé |
 | HTTPS | Certificats TLS émis et renouvelés automatiquement par Render | Redirection HTTP → HTTPS |
 | Filtrage | Aucun port exposé hors 443 ; la base Neon n'accepte que des connexions TLS (`sslmode=require`) authentifiées | Pas de réseau privé sur l'offre gratuite ; identifiants forts |
-| Accès à la plateforme | Comptes GitHub, Render et Neon de l'étudiant avec authentification à deux facteurs ; connecteurs Render et Neon de l'assistant limités à l'espace de travail du projet | Secrets stockés dans GitHub Secrets et dans les variables Render (`sync: false`) |
+| Accès à la plateforme | Comptes GitHub, Render et Neon de l'étudiant (authentification à deux facteurs recommandée, non vérifiée dans ce mémoire) ; connecteurs Render et Neon de l'assistant limités à l'espace de travail du projet | Secrets stockés dans GitHub Secrets et dans les variables Render (`sync: false`) |
 | CORS | Origines autorisées limitées à l'URL du site statique | Variable `CORS_ALLOWED_ORIGINS` |
 
 ### Provisionnement et infrastructure décrite par du code
 
 L'infrastructure Render est décrite dans le fichier versionné `infra/render/render.yaml` (*blueprint*) : services, `Dockerfile`, plan, région, sondes de santé, désactivation du déploiement automatique (seule la CD décide des mises à jour), variables d'environnement (les secrets y sont déclarés `sync: false`, c'est-à-dire saisis dans l'interface et jamais écrits dans le dépôt). Le site statique y définit ses règles de réécriture (`/api/*` vers l'API, `/*` vers `index.html`). En pratique, les trois services ont été créés le 14 novembre 2026 par l'API Render (connecteur), le *blueprint* servant de description de référence ; la base Neon (projet, base, branches `main` et `staging`) a été créée une fois par l'API Neon, opérations documentées dans le guide de déploiement. Les ressources, la région, les coûts estimés et le plafond budgétaire (budget IA journalier dans l'application ; alertes de consommation activées dans les consoles Render et Neon) sont décrits au chapitre 5.
 
-## 8.2 Intégration et livraison continues
+## Intégration et livraison continues
 
 ### Définitions et mode retenu
 
@@ -84,19 +86,20 @@ Le workflow **CD** (`.github/workflows/cd.yml`) s'exécute à la fin d'une CI r�
 
 ### Exécution réelle de la CI : ce que l'analyse de sécurité a bloqué
 
-La première exécution complète de la CI sur GitHub, le 14 novembre 2026, est instructive : sept exécutions ont été nécessaires avant la première réussite (exécution 43598035285, 4 min 36 s), et chaque échec correspondait à un **blocage légitime** de la porte de sécurité, corrigé par un commit dédié.
+La première exécution complète de la CI sur GitHub, le 14 novembre 2026, est instructive : sept exécutions ont été nécessaires avant la première réussite (exécution 43598035285, 4 min 36 s). Les six échecs n'ont pas tous la même nature : trois sont des **blocages par l'analyse de sécurité**, deux des **erreurs d'outil** et un une **erreur de construction**. Chaque cause a été relevée dans le journal du travail en échec (annexe H.2).
 
 Tableau : Historique de la mise au point de la CI (14/11/2026)
 
-| Exécution | Cause de l'échec | Correction (commit) |
-|---|---|---|
-| 43594017151, 43596390529 | Action `aquasecurity/trivy-action@0.28.0` introuvable : à la suite de la compromission de versions de cette action en mars 2026, l'éditeur a retiré les étiquettes antérieures à 0.35.0 | Épinglage sur `v0.36.0` (`9830ecc`) |
-| 43596542610 | Vulnérabilité haute CVE-2026-54291 dans le pilote PostgreSQL JDBC 42.7.x ; image frontend exécutée en `root` (Trivy DS-0002) | Pilote 42.7.12 ; image `nginx-unprivileged` (`037b3ff`) |
-| 43597091060 | Trivy exige un `USER` explicite dans le `Dockerfile` frontend | `USER nginx` (`8d92268`) |
-| 43597425188 | Échec de construction Docker : apostrophe dans un commentaire de fin de ligne du `Dockerfile` | Commentaires sur lignes dédiées (`16552a6`) |
-| 43598035285 | — (après trois vulnérabilités critiques détectées dans l'image backend : CVE-2026-55276, CVE-2026-65182, CVE-2026-47884, corrigées par Spring Boot 4.0.9 et Tomcat 11.0.29, `050dd2c`) | **Réussite** : images `ghcr.io/domoufan/itsn-backend:050dd2c` et `…-frontend:050dd2c` publiées et analysées (0 vulnérabilité critique) |
+| Exécution | Nature | Cause relevée | Correction (commit) |
+|---|---|---|---|
+| 43594017151, 43596390529 | Erreur d'outil | Action `aquasecurity/trivy-action@0.28.0` introuvable : après la compromission de cette action en mars 2026, l'éditeur a retiré les étiquettes antérieures à 0.35.0 (Aqua Security, 2026a) | Épinglage sur `v0.36.0` (`9830ecc`) |
+| 43596542610 | Blocage de sécurité | CVE-2026-54291 (pilote PostgreSQL JDBC 42.7.11, corrigée en 42.7.12 ; PostgreSQL JDBC Project, 2026) ; image frontend sans utilisateur non privilégié (règle Trivy DS-0002) | Pilote 42.7.12 ; image `nginx-unprivileged` (`037b3ff`) |
+| 43596863096 | Blocage de sécurité | DS-0002 toujours levé : Trivy exige une instruction `USER` explicite | `USER nginx` (`8d92268`) |
+| 43597091060 | Erreur de construction | Apostrophe dans un commentaire de fin de ligne du `Dockerfile` frontend, mal interprétée par le constructeur d'images | Commentaire sur sa propre ligne (`16552a6`) |
+| 43597425188 | Blocage de sécurité | Sept vulnérabilités critiques dans l'image backend publiée : Tomcat 11.0.22 (dont CVE-2026-55276, CVE-2026-65182) et Spring Web MVC 7.0.8 (dont CVE-2026-47884) (Apache Software Foundation, 2026 ; Spring, 2026b) | Spring Boot 4.0.9, Tomcat 11.0.29 (`050dd2c`) |
+| 43598035285 | Réussite | Les quatre travaux réussis | Images `ghcr.io/domoufan/itsn-backend:050dd2c` et `itsn-frontend:050dd2c` publiées et analysées |
 
-Cette séquence illustre concrètement la valeur d'un critère bloquant : sans lui, un pilote JDBC vulnérable et une image privilégiée auraient été livrés. Elle rappelle aussi que la chaîne d'approvisionnement de la CI elle-même (actions tierces) est une surface d'attaque, d'où l'épinglage des actions sur une version précise.
+Cette séquence illustre la valeur d'un critère bloquant : sans lui, un pilote JDBC vulnérable, une image sans utilisateur non privilégié et un serveur d'application affecté de vulnérabilités critiques auraient été livrés. Elle rappelle aussi que la chaîne d'approvisionnement de la CI elle-même (actions tierces) est une surface d'attaque, d'où l'épinglage des actions sur une version précise.
 
 **Critères bloquants** : échec de compilation ou de test, vulnérabilité critique ou haute corrigeable, secret détecté, image non analysée, smoke test en échec. **Traitement des échecs** : la pull request ne peut être fusionnée ; en CD, un échec de smoke test en préproduction interrompt la chaîne avant la production ; un échec en production déclenche la procédure de retour arrière.
 
@@ -114,7 +117,7 @@ Tableau : Éléments du pipeline
 | Permissions | Jeton `GITHUB_TOKEN` limité à `contents: read`, `packages: write` ; CD limité à `contents: read` |
 | Traçabilité | commit → image `sha7` → exécution du workflow → `GET /actuator/info` renvoyant `version` et `commit` (`RENDER_GIT_COMMIT`) |
 
-## 8.3 Mise en production et exploitation
+## Mise en production et exploitation
 
 **Procédure de déploiement.** Décrite pas à pas dans `docs/deploy/GUIDE_DEPLOIEMENT.md` : préparation unique des comptes et des secrets, puis chaîne automatisée. **Migrations de données** : exécutées par Flyway au démarrage de l'application ; la règle adoptée est celle des **migrations additives** (ajout de tables ou de colonnes, jamais de suppression ni de renommage dans la même version), afin que la version N-1 de l'application reste compatible avec le schéma N. **Vérifications après mise en service** : smoke tests automatiques, puis vérification manuelle d'un parcours (connexion, création de ticket, tableau de bord).
 
@@ -122,7 +125,7 @@ Tableau : Éléments du pipeline
 
 **Exploitation.** Contrôles de santé : `/actuator/health/liveness` et `/readiness` utilisés par Render pour redémarrer un service défaillant ; journaux : Render (sept jours sur l'offre gratuite) et journal d'audit en base ; métriques : `/actuator/metrics` et `/actuator/prometheus` protégés ; alertes : budget IA journalier dans l'application, alertes de consommation Render et Neon ; sauvegardes : restauration à un instant donné de Neon et export `pg_dump` périodique, test de restauration TD-03. **Responsabilités et limites de disponibilité** : l'étudiant assure l'exploitation du pilote ; les offres gratuites n'offrent aucun engagement de disponibilité et mettent le service en veille après quinze minutes d'inactivité (redémarrage d'environ une minute) ; le passage à des instances payantes (chapitre 5) supprime cette limite.
 
-## 8.4 Éléments attendus pour le déploiement
+## Éléments attendus pour le déploiement
 
 Tableau : Livrables de déploiement et état
 
@@ -140,7 +143,7 @@ Tableau : Livrables de déploiement et état
 
 > **Mention explicite.** Le déploiement cloud est **réalisé et prouvé** : services en ligne, base distante, livraison par la chaîne CD avec approbation humaine (TD-02), retour arrière exécuté (TD-04), évaluation de l'agent en préproduction (TE-01). Les offres utilisées sont gratuites et n'offrent aucun engagement de disponibilité ; la démonstration locale (`docker compose`) reste disponible pour la soutenance en cas d'indisponibilité du réseau.
 
-## 8.5 Mise en place d'un pipeline agentique
+## Mise en place d'un pipeline agentique
 
 ### Rôle dans le projet et distinction avec la CI/CD
 
