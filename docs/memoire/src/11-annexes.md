@@ -49,6 +49,7 @@ Tableau : Journal des usages de l'IA
 | 01/12/2026 — Claude | Page de garde selon le modèle de l'école fourni par l'étudiant (drapeau, logo, encadreur) | Assistant | Rendu vérifié |
 | 20–21/12/2026 — Claude Opus 5.5 (connecteurs GitHub, Neon, Render) | Corrections R01 à R12 du rapport de prélecture : tests TI-14 à TI-18, préparation de variantes adverses, preuves de l'annexe H, réécriture de la section 6.6 et de la présente déclaration ; changement des mots de passe de démonstration en production et en préproduction, désactivation du jeu de démonstration en production | Assistant | Tests rejoués (46/46) ; suivi des corrections en annexe D |
 | 21/12/2026 — aucun outil d'IA | Démarrage local `docker compose up --build` sur le poste de l'étudiant (macOS), pour TD-01 | Étudiant | Construction, démarrage et connexion administrateur réussis ; captures transmises à l'assistant et versées en annexe H.9 |
+| 21/12/2026 — assistant (connecteurs GitHub et Render) et étudiant | Annulation des exécutions CD #23 à #26 ; approbation de la production (CD #27, commit `ecf4a07`) ; redéploiement du site statique resté à la version du 14/11 | Annulations et redéploiement : assistant ; approbation : étudiant | Réponses `/actuator/info` des deux environnements et contrôles de l'interface publique versés en annexe H.4 |
 
 <<<pagebreak>>>
 # Annexe C — Matrice de traçabilité des exigences
@@ -104,9 +105,9 @@ Tableau : Suivi des corrections R01 à R12
 | R03 (P2) Diagrammes, identité visuelle, maquette | Cas d'utilisation redessinés en notation UML (acteur généralisé « Personnel SénéTech », inclusion, extension, acteur secondaire) ; diagramme de classes découpé en deux paquets ; figures du chapitre 8 passées en disposition verticale et limite de hauteur portée à 22 cm ; charte présentée comme identité propre à ITSN, figure refaite sans référence à un éditeur ; mention des maquettes basse fidélité retirée (aucune n'a existé) | Chapitre 4 (p. 27) ; chapitre 8 | Sources PlantUML et Mermaid versionnées dans `docs/diagrams/` — traité |
 | R04 (P2) Charge valorisée, crédit API, chapitre 5 | 35 jours présentés comme estimation prévisionnelle d'une réalisation sans assistant, confrontée à l'historique Git ; crédit API sourcé (Anthropic, 2026b) et compté comme consommation valorisée, non comme dépense engagée ; dernier paragraphe de 5.4 actualisé avec le relevé du 14/11 ; TVA présentée comme hypothèse | Chapitre 5 (p. 37) | Totaux recalculés — traité |
 | R05 (P2) Bilan de conformité et critères testés | Cinq tests ajoutés et exécutés : TI-14 désactivation de compte, TI-15 vingt créations simultanées, TI-16 tâche périodique et notification, TI-17 budget atteint (avec contre-épreuve), TI-18 audit de l'affectation et de la décision IA ; TD-03 rejoué sur Neon ; objectif OS3 reformulé (TD-01 exécuté partiellement, sur un poste non vierge) | Chapitre 7 (p. 57) ; annexe C ; conclusion | 46/46 (annexe H.1) — traité, sauf TD-01 |
-| R06 (P1) Preuves d'exécution dans le mémoire | Annexe H réécrite : synthèse Surefire et JaCoCo, sept exécutions CI avec causes, exécution CD et approbations enregistrées au nom de l'étudiant, réponses de `/actuator/info`, journaux TD-03 et TD-04, décompte des 90 propositions et trace d'exécution, historique Git | Annexe H (p. 100) | Extraits relevés le 21/12/2026 — traité |
+| R06 (P1) Preuves d'exécution dans le mémoire | Annexe H réécrite : synthèse Surefire et JaCoCo, sept exécutions CI avec causes, exécution CD et approbations enregistrées au nom de l'étudiant, réponses de `/actuator/info`, journaux TD-03 et TD-04, décompte des 90 propositions et trace d'exécution, historique Git | Annexe H (p. 101) | Extraits relevés le 21/12/2026 — traité |
 | R07 (P2) Historique de la CI, « même artefact » | Sept exécutions listées avec leur nature (trois blocages de sécurité, deux erreurs d'outil, une erreur de construction) ; annexe F mise à jour (`trivy-action@v0.36.0`, analyse d'image) ; « même artefact » remplacé par « même commit, reconstruit par Render », écart décrit, ENF-13 et mesure A08 ajustées | Chapitre 8 (p. 71) ; annexe F | Journaux CI (annexe H.2) — traité |
-| R08 (P2) Protection de l'instance déployée | Mots de passe des 14 comptes de démonstration changés en production et en préproduction ; chargement des données de démonstration désactivé en production ; raccourcis et mot de passe retirés de la version publiée de l'interface ; capture de connexion refaite ; identifiants techniques des services et des branches retirés ; comptes de chaque environnement décrits | Chapitre 8 (p. 67) ; chapitre 6 (écran de connexion) | Aucun mot de passe valide en production dans le mémoire — traité |
+| R08 (P2) Protection de l'instance déployée | Mots de passe des 14 comptes de démonstration changés en production et en préproduction ; chargement des données de démonstration désactivé en production ; raccourcis et mot de passe retirés de la version publiée de l'interface, en ligne depuis le redéploiement du site statique le 21/12/2026 (annexe H.4) ; capture de connexion refaite ; identifiants techniques des services et des branches retirés ; comptes de chaque environnement décrits | Chapitre 8 (p. 67) ; chapitre 6 (écran de connexion) | Aucun mot de passe valide en production dans le mémoire — traité |
 | R09 (P2) Résultat de priorité, cas adverses | Priorité exacte et cible ajoutées au résumé et à l'abstract ; sous-totaux corrigés (21 + 12 + 2 = 35) ; « un cas, erroné deux fois sur trois » ; cinq variantes adverses préparées et détection étendue aux fuites de consignes, non encore rejouées : limite d'un seul cas adverse maintenue | Résumé, abstract, chapitre 7 (p. 62) | Traité, sauf le rejeu des variantes adverses |
 | R10 (P1) Déclaration IA et section 6.6 | Déclaration réécrite à la première personne, datée, avec les opérations exécutées par l'assistant au moyen de ses connecteurs ; journal complété (colonne « exécuté par ») ; section 6.6 réécrite en tableau étape, étudiant, assistant, contrôle ; scénarios d'interface décrits partout comme rejoués par script ; légendes « réalisation personnelle » remplacées | Section 6.6 (p. 51) ; annexes A et B | Signature manuscrite sur l'exemplaire imprimé — traité, signature à apposer |
 | R11 (P2) Bibliographie et sources de sécurité | Style APA fixé ; chaque référence appelée au moins une fois dans le texte ; avis des éditeurs ajoutés pour l'incident Trivy, CVE-2026-54291, les vulnérabilités Tomcat et CVE-2026-47884 | Bibliographie (p. 86) ; chapitre 8 | Contrôle automatique des appels — traité |
@@ -312,16 +313,23 @@ Exécution bloquée 43620363033 (AN-11), production sautée :
 
 ## H.4 Réponses de `/actuator/info` des deux environnements
 
-Préproduction, relevé par le smoke test de l'exécution CD 50700760847 (commit `a641884`, 21/12/2026) :
+Relevés par les smoke tests de l'exécution CD 50746088823 (CD #27, commit `ecf4a07`, 21/12/2026), approuvée par l'étudiant pour la production (`docs/tests/2026-12-21/deploiement/CD-27-production.md`) :
 
 ```
 GET https://itsn-api-staging.onrender.com/actuator/info
-  -> {"app":{"name":"ITSN","version":"staging","commit":"a64188419f751f3bff60475ae682c6325a0f37cc"}}  (21/12/2026 00:29:35 UTC)
+  -> {"app":{"name":"ITSN","version":"staging","commit":"ecf4a07ec7cef68cf6f119b04c69f3864676ef73"}}  (21/12/2026 06:54:18 UTC)
 GET https://itsn-api-staging.onrender.com/actuator/health
   -> {"groups":["liveness","readiness"],"status":"UP"}
+GET https://itsn-api.onrender.com/actuator/info
+  -> {"app":{"name":"ITSN","version":"production","commit":"ecf4a07ec7cef68cf6f119b04c69f3864676ef73"}}  (21/12/2026 23:17:02 UTC)
+GET https://itsn-api.onrender.com/actuator/health
+  -> {"groups":["liveness","readiness"],"status":"UP"}
+OK : santé UP, version ecf4a07, authentification exigée
 ```
 
-Production : la dernière réponse relevée est celle des smoke tests du 14/11/2026, qui attendent dans `/actuator/info` le commit livré et ne réussissent que s'il y figure (« Commit 962f5d4 détecté après 30 s », H.3 ; après le retour arrière, « version 962f5d4 », H.5). Le script n'affichait pas encore la réponse complète ; il le fait depuis le commit `a641884`, et la réponse de production sera relevée lors de la prochaine mise en production approuvée.
+Les deux environnements servent donc le même commit, chacun avec sa propre valeur de `version`. Les exécutions CD #23 à #26, lancées par les commits précédents du même jour, ont été annulées avant approbation pour qu'une version plus ancienne ne puisse pas être promue.
+
+Interface : la vérification faite après cette mise en production a montré que le site statique `https://itsn.onrender.com` servait encore la version du 14/11/2026, avec les raccourcis et l'ancien mot de passe de démonstration. Ce site n'est pas déployé par la CD, et son déploiement automatique sur commit ne s'était jamais déclenché. L'assistant l'a redéployé au commit `ecf4a07` par l'API Render (21/12/2026, 23:22 UTC). Contrôle fait ensuite depuis la page publique : écran de connexion sans raccourcis, aucun fichier JavaScript servi ne contient l'ancien mot de passe, connexion avec l'ancien mot de passe refusée (401) en production comme en préproduction, liste des tickets refusée sans jeton (401).
 
 ## H.5 Restauration (TD-03) et retour arrière (TD-04)
 
@@ -421,7 +429,7 @@ Tableau : Preuves disponibles et leur emplacement
 | Livraison TD-02, retour arrière TD-04, approbations | 14/11/2026 | `docs/tests/2026-11-14/deploiement/` ; H.3, H.5 |
 | Évaluation de l'agent réel, trace | 14/11/2026 | `docs/tests/2026-11-14/eval/` ; H.6 |
 | Variantes adverses (préparées, non encore rejouées) | 21/12/2026 | `tools/eval/dataset_adverse.json` ; H.6 |
-| Réponses `/actuator/info` | 14/11/2026 et 21/12/2026 | Journaux des exécutions CD ; H.4 |
+| Réponses `/actuator/info` des deux environnements | 21/12/2026 | CD 50746088823 ; `docs/tests/2026-12-21/deploiement/` ; H.4 |
 | Démarrage local TD-01 (partiel) | 21/12/2026 | `docs/tests/2026-12-21/TD-01/` ; H.9 |
 
 ## H.9 Démarrage local sur le poste de l'étudiant (TD-01, partiel)
