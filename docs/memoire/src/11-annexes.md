@@ -386,6 +386,8 @@ Variantes adverses : cinq cas supplémentaires ont été préparés le 21/12/202
 
 Au moment de ce relevé (21/12/2026, dernier commit `f8a27f2`), le dépôt comptait 25 commits depuis le 8 novembre 2026 ; les commits de correction envoyés ensuite suivent la même règle. Un seul a été créé par l'étudiant depuis l'interface GitHub (création du dépôt, `ca61baa`) ; les 24 autres ont été préparés et envoyés par l'assistant sous l'identité Git configurée pour le projet (« IntervIT » pour les deux premiers, « Mouhamed Diop » ensuite), et 20 d'entre eux portent la mention `Co-Authored-By: Claude`. Répartition par jour : 8/11 : 2 ; 10/11 : 1 ; 13/11 : 3 ; 14/11 : 15 ; 21/11 : 1 ; 01/12 : 2 ; 21/12 : 1.
 
+Les badges de signature affichés par GitHub confirment cette répartition. Seul `ca61baa`, créé par l'étudiant sur le site, porte la mention *Verified*. Les commits envoyés par l'assistant sont signés avec une clé SSH de son environnement d'exécution, qui n'est pas enregistrée sur le compte GitHub de l'étudiant : GitHub les affiche donc *Unverified* (motif « clé inconnue »), ou sans utilisateur reconnu pour les quatre premiers, faits sous l'identité « IntervIT ». Cette clé n'a volontairement pas été ajoutée au compte de l'étudiant, puisque la mention *Verified* attesterait alors un commit qu'il n'a pas créé lui-même.
+
 ```
 75d3c42 08/11 19:09 feat: socle IntervIT – backend Spring Boot, frontend Angular, CI/CD, agent IA de triage
 54f1c30 08/11 21:09 docs: mémoire v0 (sources Markdown, script de construction docx, diagrammes), journal de projet
