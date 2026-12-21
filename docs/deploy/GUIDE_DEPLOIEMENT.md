@@ -26,7 +26,7 @@ Région : Francfort (la plus proche de Dakar parmi les régions gratuites de Ren
 4. **Render** : *New → Blueprint* à partir de `infra/render/render.yaml` (remplacer `VOTRE_COMPTE`). Renseigner les variables `sync: false`
    (`DATABASE_URL` au format `jdbc:postgresql://HOTE/itsn?sslmode=require`, `DATABASE_USER`, `DATABASE_PASSWORD`, `ANTHROPIC_API_KEY`).
    Autoriser Render à lire GHCR (*Account → Registry credentials*, jeton GitHub avec `read:packages`).
-5. Copier les **Deploy Hooks** des deux services dans les secrets GitHub `RENDER_DEPLOY_HOOK_STAGING` et `RENDER_DEPLOY_HOOK_PRODUCTION`.
+5. Copier les **Deploy Hooks** des deux services API dans les secrets GitHub `RENDER_DEPLOY_HOOK_STAGING` et `RENDER_DEPLOY_HOOK_PRODUCTION`, et celui du site statique `itsn` dans `RENDER_DEPLOY_HOOK_FRONTEND` (déployé par la CD après la promotion en production).
 
 ## 3. Chaîne automatisée
 

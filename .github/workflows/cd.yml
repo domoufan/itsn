@@ -86,6 +86,22 @@ jobs:
           URL: ${{ vars.PRODUCTION_URL }}
           EXPECTED: ${{ needs.resolve.outputs.version }}
         run: bash infra/render/smoke-test.sh "$URL" "$EXPECTED"
+      - name: Déployer l'interface (site statique) au même commit
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_FRONTEND }}
+          SHA: ${{ needs.resolve.outputs.sha }}
+          FRONT: ${{ vars.FRONTEND_URL || 'https://itsn.onrender.com' }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::Secret RENDER_DEPLOY_HOOK_FRONTEND absent : interface non redéployée"
+            exit 0
+          fi
+          curl -fsS "${HOOK}&ref=${SHA}" -o /dev/null
+          echo "Déploiement de l'interface demandé : commit ${SHA}"
+          sleep 90
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$FRONT/login")
+          echo "GET $FRONT/login -> $code ($(date -u '+%d/%m/%Y %H:%M:%S UTC'))"
+          test "$code" = "200"
       - name: Trace de livraison
         run: |
           {

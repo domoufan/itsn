@@ -49,7 +49,7 @@ Tableau : Journal des usages de l'IA
 | 01/12/2026 — Claude | Page de garde selon le modèle de l'école fourni par l'étudiant (drapeau, logo, encadreur) | Assistant | Rendu vérifié |
 | 20–21/12/2026 — Claude Opus 5.5 (connecteurs GitHub, Neon, Render) | Corrections R01 à R12 du rapport de prélecture : tests TI-14 à TI-18, préparation de variantes adverses, preuves de l'annexe H, réécriture de la section 6.6 et de la présente déclaration ; changement des mots de passe de démonstration en production et en préproduction, désactivation du jeu de démonstration en production | Assistant | Tests rejoués (46/46) ; suivi des corrections en annexe D |
 | 21/12/2026 — aucun outil d'IA | Démarrage local `docker compose up --build` sur le poste de l'étudiant (macOS), pour TD-01 | Étudiant | Construction, démarrage et connexion administrateur réussis ; captures transmises à l'assistant et versées en annexe H.9 |
-| 21/12/2026 — assistant (connecteurs GitHub et Render) et étudiant | Annulation des exécutions CD #23 à #26 ; approbation de la production (CD #27, commit `ecf4a07`) ; redéploiement du site statique resté à la version du 14/11 | Annulations et redéploiement : assistant ; approbation : étudiant | Réponses `/actuator/info` des deux environnements et contrôles de l'interface publique versés en annexe H.4 |
+| 21/12/2026 — assistant (connecteurs GitHub et Render) et étudiant | Annulation des exécutions CD #23 à #26 ; approbation de la production (CD #27, commit `ecf4a07`) ; redéploiement du site statique resté à la version du 14/11 ; ajout à la CD d'une étape de déploiement de l'interface (non encore exécutée) | Annulations, redéploiement et modification de la CD : assistant ; approbation : étudiant | Réponses `/actuator/info` des deux environnements et contrôles de l'interface publique versés en annexe H.4 |
 
 <<<pagebreak>>>
 # Annexe C — Matrice de traçabilité des exigences
@@ -150,7 +150,7 @@ Outils déclarés (tous en lecture seule) : `search_knowledge_base(query)`, `lis
 <<<pagebreak>>>
 # Annexe F — Configuration du pipeline d'intégration continue (extrait expurgé)
 
-Extrait du fichier `.github/workflows/ci.yml` dans sa version en service au 21/12/2026 (174 lignes au total ; `cd.yml` : 95 lignes).
+Extrait du fichier `.github/workflows/ci.yml` dans sa version en service au 21/12/2026 (174 lignes au total ; `cd.yml` : 111 lignes, dont 16 ajoutées le 21/12/2026 pour le déploiement du site statique).
 
 ```yaml
 name: CI
