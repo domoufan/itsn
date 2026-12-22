@@ -52,7 +52,7 @@ import { Intervention, TicketSummary, UserAdmin } from '../../core/models';
         <ng-container matColumnDef="ticket"><th mat-header-cell *matHeaderCellDef>Ticket</th><td mat-cell *matCellDef="let i"><a [routerLink]="['/tickets', i.ticketId]" class="mono">{{ i.ticketReference }}</a> <span class="badge prio-{{ i.ticketPriority }}">{{ i.ticketPriority }}</span><div class="small muted">{{ i.ticketTitle }} · {{ i.siteName }}</div></td></ng-container>
         <ng-container matColumnDef="tech"><th mat-header-cell *matHeaderCellDef>Technicien</th><td mat-cell *matCellDef="let i">{{ i.technicianName }}</td></ng-container>
         <ng-container matColumnDef="mode"><th mat-header-cell *matHeaderCellDef>Mode</th><td mat-cell *matCellDef="let i">{{ i.mode === 'ONSITE' ? 'Sur site' : 'À distance' }}</td></ng-container>
-        <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>État</th><td mat-cell *matCellDef="let i"><span class="badge st-{{ i.status }}">{{ i.status }}</span></td></ng-container>
+        <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>État</th><td mat-cell *matCellDef="let i"><span class="badge st-{{ i.status }}">{{ interventionLabels[i.status] || i.status }}</span></td></ng-container>
         <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef></th><td mat-cell *matCellDef="let i">
           @if (i.status === 'PLANNED' || i.status === 'IN_PROGRESS') { <button mat-button (click)="reporting.set(i)">Compte rendu</button> }</td></ng-container>
         <tr mat-header-row *matHeaderRowDef="cols"></tr><tr mat-row *matRowDef="let r; columns: cols"></tr>
@@ -76,6 +76,7 @@ import { Intervention, TicketSummary, UserAdmin } from '../../core/models';
   `,
 })
 export class PlanningComponent {
+  readonly interventionLabels: Record<string, string> = { PLANNED: 'Planifiée', IN_PROGRESS: 'En cours', DONE: 'Terminée', CANCELLED: 'Annulée' };
   private readonly api = inject(ApiService);
   private readonly notify = inject(NotifyService);
   readonly auth = inject(AuthService);

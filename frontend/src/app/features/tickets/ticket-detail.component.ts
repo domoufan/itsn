@@ -134,7 +134,7 @@ import { DueInPipe, PriorityLabelPipe, StatusLabelPipe } from '../../core/pipes'
           <mat-tab label="Interventions ({{ interventions().length }})">
             <div style="padding:16px">
               @for (i of interventions(); track i.id) {
-                <div class="comment"><span class="badge st-{{ i.status }}">{{ i.status }}</span> {{ i.mode === 'ONSITE' ? 'Sur site' : 'À distance' }} · {{ i.technicianName }} · {{ i.scheduledStart | date:'dd/MM HH:mm' }} → {{ i.scheduledEnd | date:'HH:mm' }}
+                <div class="comment"><span class="badge st-{{ i.status }}">{{ interventionLabels[i.status] || i.status }}</span> {{ i.mode === 'ONSITE' ? 'Sur site' : 'À distance' }} · {{ i.technicianName }} · {{ i.scheduledStart | date:'dd/MM HH:mm' }} → {{ i.scheduledEnd | date:'HH:mm' }}
                   @if (i.report) { <div class="pre small">{{ i.report }}</div> }</div>
               } @empty { <p class="muted">Aucune intervention planifiée. <a routerLink="/planning">Ouvrir le planning</a></p> }
             </div>
@@ -143,8 +143,9 @@ import { DueInPipe, PriorityLabelPipe, StatusLabelPipe } from '../../core/pipes'
             <div style="padding:16px">
               @for (s of suggestions(); track s.id) {
                 <div class="comment">
-                  <div class="small muted"><span class="badge st-{{ s.status }}">{{ s.status }}</span> {{ s.createdAt | date:'dd/MM HH:mm' }} · modèle {{ s.model }} · {{ s.toolCalls }} appel(s) d'outil · {{ s.latencyMs }} ms · {{ s.estimatedCostUsd }} USD
+                  <div class="small muted"><span class="badge st-{{ s.status }}">{{ suggestionLabels[s.status] || s.status }}</span> {{ s.createdAt | date:'dd/MM HH:mm' }} · modèle {{ s.model }} · {{ s.toolCalls }} appel(s) d'outil · {{ s.latencyMs }} ms · {{ s.estimatedCostUsd }} USD
                     @if (s.reviewedByName) { · revu par {{ s.reviewedByName }} }</div>
+                  @if (s.reviewComment) { <p class="small">Commentaire de revue : {{ s.reviewComment }}</p> }
                   @if (s.errorMessage) { <p class="sla-breach">{{ s.errorMessage }}</p> } @else {
                     <p><strong>{{ s.summary }}</strong></p>
                     <p>Catégorie proposée : <strong>{{ s.suggestedCategoryName }}</strong> · Priorité proposée : <span class="badge prio-{{ s.suggestedPriority }}">{{ s.suggestedPriority }}</span> · Technicien proposé : <strong>{{ s.suggestedAssigneeName || '—' }}</strong></p>
@@ -189,6 +190,8 @@ import { DueInPipe, PriorityLabelPipe, StatusLabelPipe } from '../../core/pipes'
   `],
 })
 export class TicketDetailComponent {
+  readonly suggestionLabels: Record<string, string> = { PENDING: 'En attente', ACCEPTED: 'Acceptée', PARTIAL: 'Appliquée en partie', REJECTED: 'Rejetée', FAILED: 'Échec' };
+  readonly interventionLabels: Record<string, string> = { PLANNED: 'Planifiée', IN_PROGRESS: 'En cours', DONE: 'Terminée', CANCELLED: 'Annulée' };
   readonly id = input.required<string>();
   private readonly api = inject(ApiService);
   private readonly notify = inject(NotifyService);
