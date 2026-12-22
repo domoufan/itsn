@@ -25,7 +25,7 @@ import java.util.Map;
 public class DashboardController {
 
     public record Kpis(long openTickets, long createdLast30Days, long resolvedLast30Days, long overdueOpen,
-                       double slaResolutionComplianceRate, double slaResponseComplianceRate, Double meanTimeToResolveHours,
+                       Double slaResolutionComplianceRate, Double slaResponseComplianceRate, Double meanTimeToResolveHours,
                        Double averageSatisfaction, Map<String, Long> openByPriority, Map<String, Long> byCategory,
                        List<Workload> workload, long pendingAiSuggestions, Instant computedAt) {}
 
@@ -69,8 +69,8 @@ public class DashboardController {
             tickets.countByCreatedAtBetween(from, now),
             resolved.size(),
             tickets.countByStatusInAndResolutionDueAtBefore(OPEN, now),
-            resolved.isEmpty() ? 100.0 : round(100.0 * resOk / resolved.size()),
-            resolved.isEmpty() ? 100.0 : round(100.0 * respOk / resolved.size()),
+            resolved.isEmpty() ? null : round(100.0 * resOk / resolved.size()),   // rien à mesurer : pas de taux
+            resolved.isEmpty() ? null : round(100.0 * respOk / resolved.size()),
             mttr == null ? null : round(mttr),
             satisfaction == null ? null : round(satisfaction),
             byPriority, byCategory, workload,

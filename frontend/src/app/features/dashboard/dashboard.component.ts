@@ -41,12 +41,12 @@ import { CountUpDirective, DonutComponent, DonutSlice, RingComponent, EmptyCompo
 
         <div class="grid grid-3 stagger" style="margin-top:18px">
           <mat-card class="lift ring-card">
-            <itsn-ring [value]="k.slaResolutionComplianceRate" [label]="k.slaResolutionComplianceRate + ' %'" sub="RÉSOLUTION" />
-            <div><h3>Respect du SLA de résolution</h3><p class="muted small">Tickets résolus dans le délai de leur priorité, sur la période.</p></div>
+            <itsn-ring [value]="k.slaResolutionComplianceRate ?? 0" [label]="k.slaResolutionComplianceRate == null ? '—' : k.slaResolutionComplianceRate + ' %'" sub="RÉSOLUTION" />
+            <div><h3>Respect du SLA de résolution</h3><p class="muted small">Tickets résolus dans le délai de leur priorité, sur la période{{ k.slaResolutionComplianceRate == null ? ' : aucun ticket résolu' : '' }}.</p></div>
           </mat-card>
           <mat-card class="lift ring-card">
-            <itsn-ring [value]="k.slaResponseComplianceRate" [label]="k.slaResponseComplianceRate + ' %'" sub="PRISE EN COMPTE" />
-            <div><h3>Respect du SLA de prise en compte</h3><p class="muted small">Première réponse du support dans le délai attendu.</p></div>
+            <itsn-ring [value]="k.slaResponseComplianceRate ?? 0" [label]="k.slaResponseComplianceRate == null ? '—' : k.slaResponseComplianceRate + ' %'" sub="PRISE EN COMPTE" />
+            <div><h3>Respect du SLA de prise en compte</h3><p class="muted small">Première réponse du support dans le délai attendu{{ k.slaResponseComplianceRate == null ? ' : aucun ticket résolu sur la période' : '' }}.</p></div>
           </mat-card>
           <mat-card class="lift ring-card">
             <itsn-ring [value]="k.averageSatisfaction ? k.averageSatisfaction * 20 : 0" [label]="k.averageSatisfaction ? k.averageSatisfaction + '/5' : '—'" sub="SATISFACTION" />

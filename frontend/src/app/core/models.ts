@@ -45,7 +45,7 @@ export interface Intervention {
 export interface Article { id: number; title: string; content: string; categoryId?: number; categoryName?: string; tags?: string; authorName?: string; published: boolean; views: number; createdAt: string; updatedAt: string; }
 
 export interface Kpis {
-  openTickets: number; createdLast30Days: number; resolvedLast30Days: number; overdueOpen: number; slaResolutionComplianceRate: number; slaResponseComplianceRate: number;
+  openTickets: number; createdLast30Days: number; resolvedLast30Days: number; overdueOpen: number; slaResolutionComplianceRate: number | null; slaResponseComplianceRate: number | null;
   meanTimeToResolveHours?: number; averageSatisfaction?: number; openByPriority: Record<string, number>; byCategory: Record<string, number>;
   workload: { technicianId: number; technicianName: string; activeTickets: number }[]; pendingAiSuggestions: number; computedAt: string;
 }
