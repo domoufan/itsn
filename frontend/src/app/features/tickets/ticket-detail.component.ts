@@ -68,10 +68,12 @@ import { DueInPipe, PriorityLabelPipe, StatusLabelPipe } from '../../core/pipes'
           <mat-card-content class="small">
             <p>Prise en compte attendue : <strong>{{ t.responseDueAt | date:'dd/MM HH:mm' }}</strong>
               @if (t.firstResponseAt) { — réalisée le {{ t.firstResponseAt | date:'dd/MM HH:mm' }} <span [class.sla-breach]="t.slaResponseBreached">{{ t.slaResponseBreached ? '(dépassée)' : '(respectée)' }}</span> }
+              @else if (t.status === 'CANCELLED') { — sans objet (ticket annulé) }
               @else { — <span [class.sla-breach]="t.slaResponseBreached">{{ t.responseDueAt | dueIn }}</span> }
             </p>
             <p>Résolution attendue : <strong>{{ t.resolutionDueAt | date:'dd/MM HH:mm' }}</strong>
               @if (t.resolvedAt) { — réalisée le {{ t.resolvedAt | date:'dd/MM HH:mm' }} <span [class.sla-breach]="t.slaResolutionBreached">{{ t.slaResolutionBreached ? '(dépassée)' : '(respectée)' }}</span> }
+              @else if (t.status === 'CANCELLED') { — sans objet (ticket annulé) }
               @else { — <span [class.sla-breach]="t.slaResolutionBreached">{{ t.resolutionDueAt | dueIn }}</span> }
             </p>
             <mat-divider />
@@ -104,7 +106,7 @@ import { DueInPipe, PriorityLabelPipe, StatusLabelPipe } from '../../core/pipes'
                 @if (s === 'RESOLVED') { <mat-form-field class="full" appearance="outline"><mat-label>Résumé de la résolution (obligatoire)</mat-label><textarea matInput rows="3" [(ngModel)]="resolutionSummary"></textarea></mat-form-field> }
                 <mat-form-field class="full" appearance="outline"><mat-label>Commentaire (optionnel)</mat-label><textarea matInput rows="2" [(ngModel)]="statusComment"></textarea></mat-form-field>
                 <button mat-flat-button color="primary" (click)="confirmStatus()">Confirmer</button>
-                <button mat-button (click)="pendingStatus.set(null)">Annuler</button>
+                <button mat-button (click)="pendingStatus.set(null)">Retour</button>
               </div>
             }
           </mat-card-content>
