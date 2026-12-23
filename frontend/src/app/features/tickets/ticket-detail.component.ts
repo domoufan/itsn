@@ -162,7 +162,7 @@ import { DueInPipe, PriorityLabelPipe, StatusLabelPipe } from '../../core/pipes'
           <mat-tab label="Historique ({{ history().length }})">
             <div style="padding:16px" class="small">
               @for (h of history(); track h.id) {
-                <div>{{ h.changedAt | date:'dd/MM/yyyy HH:mm' }} — <strong>{{ h.changedBy?.fullName || 'système' }}</strong> : {{ h.field }} {{ h.oldValue ? '« ' + h.oldValue + ' » → ' : '' }}« {{ h.newValue }} »</div>
+                <div>{{ h.changedAt | date:'dd/MM/yyyy HH:mm' }} — <strong>{{ h.changedBy?.fullName || 'système' }}</strong> : {{ histField(h.field) }} {{ h.oldValue ? '« ' + histValue(h.field, h.oldValue) + ' » → ' : '' }}« {{ histValue(h.field, h.newValue) }} »</div>
               }
             </div>
           </mat-tab>
@@ -193,6 +193,13 @@ import { DueInPipe, PriorityLabelPipe, StatusLabelPipe } from '../../core/pipes'
 })
 export class TicketDetailComponent {
   readonly suggestionLabels: Record<string, string> = { PENDING: 'En attente', ACCEPTED: 'Acceptée', PARTIAL: 'Appliquée en partie', REJECTED: 'Rejetée', FAILED: 'Échec' };
+  private readonly histFields: Record<string, string> = { status: 'état', category: 'catégorie', priority: 'priorité', assignee: 'technicien', impact: 'impact', urgency: 'urgence', title: 'titre' };
+  private readonly histValues: Record<string, Record<string, string>> = {
+    status: { NEW: 'Nouveau', ASSIGNED: 'Affecté', IN_PROGRESS: 'En cours', ON_HOLD: 'En attente', RESOLVED: 'Résolu', CLOSED: 'Clôturé', CANCELLED: 'Annulé' },
+    category: { NETWORK: 'Réseau', SERVER: 'Serveurs et sauvegardes', HARDWARE: 'Matériel', SOFTWARE: 'Logiciel', EMAIL: 'Messagerie', ACCOUNT: 'Comptes et accès', SECURITY: 'Sécurité', OTHER: 'Autre' },
+  };
+  histField(f: string): string { return this.histFields[f] ?? f; }
+  histValue(f: string, v: string | null | undefined): string { return v == null ? '' : (this.histValues[f]?.[v] ?? v); }
   readonly interventionLabels: Record<string, string> = { PLANNED: 'Planifiée', IN_PROGRESS: 'En cours', DONE: 'Terminée', CANCELLED: 'Annulée' };
   readonly id = input.required<string>();
   private readonly api = inject(ApiService);
